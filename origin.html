@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌱 Origin story — Gary's, and mine</title>
+<link rel="stylesheet" href="/page.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/menu.js" defer></script>
+<script src="/kit.js"></script>
+<script src="/embed.js" defer></script>
+<style>
+  .stage{display:grid;grid-template-columns:56px 1fr;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:0 0 16px;overflow:hidden;scroll-margin-top:72px}
+  .stage .num{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:14px 0;background:var(--panel);border-right:1px solid var(--line);font:700 12px ui-monospace,Menlo,monospace;color:var(--accent)}
+  .stage .num span{font-size:24px}
+  .stage h3{margin:0;padding:12px 18px;border-bottom:1px solid var(--line);font-size:17px;background:var(--panel)}
+  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .sliders label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  input[type=range]{width:100%;accent-color:var(--you)}
+  .lengths{display:grid;gap:14px}
+  .len{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px}
+  .len h3{margin:0 0 4px;font-size:16px}
+  .len .g{color:var(--muted);font-size:14.5px;border-left:3px solid var(--gary);padding:6px 12px;margin:8px 0 10px;background:var(--panel2);border-radius:0 8px 8px 0}
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:4px 0 0}
+  .legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+  @media (max-width:820px){.sliders{grid-template-columns:1fr}}
+</style>
+<script src="/comments.js" defer></script>
+</head>
+<body>
+<nav id="site-menu"></nav>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">🌱 Origin story</div>
+  <h1>Where the message comes from: Gary's origin story, and yours</h1>
+  <p class="lede">Gary rarely tells his whole story, but every video leans on it. “I grew up poor in Ilford.” “I was Citibank's most profitable trader.” “I quit.” Those three facts answer the audience's real question: <i>why should I believe you, and why do you care?</i> Below are his 10 stages, a chart of the turn that powers his story, and the same 10 stages for you to fill in.</p>
+  <div class="tabs"><a class="g" href="#gary">📉 Gary's origin</a><a class="y" href="#mine">✈️ My origin</a><a href="#lengths">⏱️ Three lengths</a></div>
+</div></header>
+
+<main>
+<section class="block"><div class="wrap">
+  <h2>📈 The turn: when money and meaning split</h2>
+  <p class="sub">Gary's story isn't a rags-to-riches story. Its power comes from the point where getting richer stopped meaning anything. Your story needs the same kind of turn: the moment your old success stopped being enough.</p>
+  <figure class="diagram">
+    <h3>💷 Money vs. 🧭 meaning across Gary's 10 stages</h3>
+    <svg id="arc" viewBox="0 0 1100 330" role="img" aria-label="Line chart: Gary's money rises from stage 1 to a peak at stage 6 and stays high; meaning falls to its lowest at stage 7, then rises to its highest at stage 10. Your own lines are drawn when you set the sliders."></svg>
+    <div class="legend"><span><i style="background:var(--accent)"></i>💷 Gary: money and status</span><span><i style="background:var(--gary)"></i>🧭 Gary: meaning</span><span><i style="background:var(--you)"></i>🧭 Me: meaning</span><span><i style="background:var(--you);opacity:.45"></i>💷 Me: money and status</span></div>
+    <figcaption>Gary's lines are my reading of how he tells his story, not his own scores. Your lines appear as you move the sliders on each of your stages below.</figcaption>
+  </figure>
+</div></section>
+
+<section class="block" id="gary"><div class="wrap">
+  <h2>📉 Gary's origin, in 10 stages</h2>
+  <p class="sub">Taken from his Cambridge book-launch speech (#14), the Rory Stewart video (#12) and others. Each stage has a question in its title, so you can ask the same question of your own story.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 22px"><div data-yt="0jwCLwi_N70" data-title="Gary #14: How to live in a collapsing economy"></div><div data-yt="TSs18iYE20w" data-title="Gary #12: Have I been wrong on the economy the whole time?"></div><div data-yt="BTlUyS-T-_4" data-title="Gary #9: The REAL reason behind the housing crisis"></div></div>
+  <div id="gary-stages"></div>
+</div></section>
+
+<section class="block" id="mine"><div class="wrap">
+  <h2>✈️ My origin, in the same 10 stages</h2>
+  <p class="sub">Answer each prompt with a real moment, the kind you could tell at the pub. You don't need all 10 to be dramatic. Then score each stage for money/status and meaning, and watch your arc appear in the chart above.</p>
+  <div id="my-stages"></div>
+</div></section>
+
+<section class="block" id="lengths"><div class="wrap">
+  <h2>⏱️ Three lengths of the same story</h2>
+  <p class="sub">Gary tells his story at three lengths: one line inside nearly every video, 30 seconds when he's introduced, and the full version at book events. Write all three for yours. “✨ Draft from my stages” builds a first version from what you wrote above.</p>
+  <div class="lengths" id="len"></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>🧠 Why his origin story works</h2>
+  <div class="why">
+    <div class="pattern"><b>🏅 It earns the right to speak</b><span>He has lived both sides: free school meals and the trading floor. No critic can claim he doesn't know either world.</span></div>
+    <div class="pattern"><b>❤️ It explains the motive</b><span>He walked away from the money. That one fact answers “what's in it for you?” before anyone asks.</span></div>
+    <div class="pattern"><b>🎯 It <i>is</i> the message</b><span>He got rich by betting that ordinary people would get poorer. The story is the core message, told as one life.</span></div>
+    <div class="pattern"><b>🔁 It's reused in fragments</b><span>He almost never tells it whole. One fact per video, and over time the audience knows the full arc.</span></div>
+  </div>
+</div></section>
+</main>
+
+<div class="sticky"><div class="wrap row">
+  <button class="btn" id="send">📨 Send my origin story to Claude</button>
+  <button class="btn ghost" id="copy">📋 Copy as text</button>
+  <a class="btn ghost" href="/mine.html">✈️ See my whole message</a>
+  <span class="status" id="status">Saved in this browser as you type.</span>
+</div></div>
+
+<footer><div class="wrap">Gary's story is summarised from his public videos and his book <i>The Trading Game</i>, for commentary. This page isn't affiliated with or endorsed by Gary Stevenson or Gary's Economics.</div></footer>
+
+<script>
+const {el, store, bound, send, copy} = Kit;
+const st = store("cmd-origin-v1");
+
+const STAGES = [
+ {id:"start", e:"🏚️", q:"Where did you start?", g:"Grew up poor in Ilford, east London. Two pairs of shoes, both hand-me-downs from his brother. On a school trip to the seaside the waves took his plimsolls, so he wore his school shoes for everything until they fell apart.", src:"#14 Cambridge speech", m:1, mean:4,
+  p:"Where did your working life really start? A place, a first job, a moment you felt like an outsider."},
+ {id:"stumble", e:"⚠️", q:"What was your stumble?", g:"Expelled from school as a teenager. He tells it himself, and it makes his later wins feel earned rather than given.", src:"#14 Cambridge speech", m:1, mean:2,
+  p:"A failure, a setback, a time someone wrote you off."},
+ {id:"talent", e:"✏️", q:"What first proved you were good at this?", g:"Maths homework every day on a small wooden board. He “killed” his exams, then got to the LSE, surrounded by millionaires' children, and finished top of his class.", src:"#14 · #12", m:3, mean:4,
+  p:"The first proof you had a talent for delivery: a project you rescued, a team you held together."},
+ {id:"door", e:"🃏", q:"Which door opened for you?", g:"Won a trading card game competition that Citibank ran for students, and the prize opened the door to the trading floor.", src:"his book The Trading Game", m:5, mean:5,
+  p:"The break that got you in: a person, an offer, a lucky chance."},
+ {id:"crisis", e:"💥", q:"What crisis did you witness up close?", g:"October 2008: Lehman Brothers collapses. Seven of his LSE friends lose their jobs and carry their belongings out in green Lehman duffel bags.", src:"#14 Cambridge speech", m:6, mean:3,
+  p:"The failure you saw from the inside: a programme that collapsed, a release that went wrong, a team that broke."},
+ {id:"win", e:"🏆", q:"What was your big win?", g:"He saw markets get interest rates wrong for three years, bet that inequality would keep the economy weak, and became Citibank's most profitable trader in 2011.", src:"#14 · #12", m:10, mean:3,
+  p:"The win that proves your judgment, ideally because you saw something others missed."},
+ {id:"turn", e:"😶", q:"When did success stop making sense?", g:"He realised he was getting rich by betting that ordinary people would get poorer, and that nobody in charge knew what they were doing. He quit in 2014.", src:"#14 · #16", m:10, mean:1,
+  p:"The turn: when your old way of succeeding stopped being enough. For a Delivery Pilot, maybe the day AI changed the job."},
+ {id:"learn", e:"🎓", q:"What did you go back to learn?", g:"Went to Oxford for a master's and asked, in his first lecture, “why have we been so wrong about interest rates?” The answer didn't satisfy him.", src:"#14 Cambridge speech", m:7, mean:5,
+  p:"What you went back to learn, and what you found was missing."},
+ {id:"unheard", e:"📢", q:"When did nobody listen?", g:"Wrote for a website nobody read. His first videos were filmed walking around east London and got about 5,000 views because “nobody knew who I was”.", src:"#9 · #14", m:6, mean:7,
+  p:"Speaking up and not being heard: the first posts, talks or ideas that went nowhere."},
+ {id:"mission", e:"🚀", q:"What is your mission now?", g:"A bestselling book, sold-out tours, millions of views, and one message every week: tax wealth, not work.", src:"#11 · #13", m:7, mean:10,
+  p:"Your mission, said in one breath. Delivery Pilots: build with AI, fix AI, adapt."},
+];
+
+// --- Arc chart ---
+const svg = document.getElementById("arc");
+const X0=70, X1=1060, Y0=270, Y1=30;
+const xs = STAGES.map((_,i)=>X0+i*(X1-X0)/(STAGES.length-1));
+const y = v => Y0 - (v/10)*(Y0-Y1);
+function line(vals, cls, extra=""){ const pts=vals.map((v,i)=>v==null?null:`${xs[i]},${y(v)}`).filter(Boolean).join(" "); return pts.split(" ").length>1? `<polyline points="${pts}" class="${cls}" style="stroke-width:3;stroke-linejoin:round;${extra}"/>` : ""; }
+function drawArc(){
+  let s = `<line x1="${X0-20}" y1="${Y0}" x2="${X1+10}" y2="${Y0}" class="d-line"/>`;
+  s += `<rect x="${xs[5]-22}" y="${Y1-10}" width="${xs[6]-xs[5]+44}" height="${Y0-Y1+10}" rx="8" class="d-box" style="opacity:.6"/><text x="${(xs[5]+xs[6])/2}" y="${Y0-10}" text-anchor="middle" class="d-k">⤴ THE TURN</text>`;
+  s += line(STAGES.map(x=>x.m),"d-line-acc");
+  s += line(STAGES.map(x=>x.mean),"d-line-gary");
+  const mm = STAGES.map(x=>st.data["m:"+x.id]!=null? +st.data["m:"+x.id] : null);
+  const mn = STAGES.map(x=>st.data["n:"+x.id]!=null? +st.data["n:"+x.id] : null);
+  s += line(mm,"d-line-you","opacity:.45;stroke-dasharray:6 5");
+  s += line(mn,"d-line-you");
+  STAGES.forEach((x,i)=>{ s += `<text x="${xs[i]}" y="${Y0+24}" text-anchor="middle" class="d-t">${x.e}</text><text x="${xs[i]}" y="${Y0+44}" text-anchor="middle" class="d-s">${i+1}</text>`;
+    if(mn[i]!=null) s += `<circle cx="${xs[i]}" cy="${y(mn[i])}" r="5" class="d-fill-you"/>`; });
+  s += `<text x="${X0-50}" y="${Y1+4}" class="d-s">high</text><text x="${X0-50}" y="${Y0}" class="d-s">low</text>`;
+  svg.innerHTML = s;
+}
+
+// --- Gary stages ---
+const G = document.getElementById("gary-stages");
+STAGES.forEach((x,i)=>G.append(el("article",{class:"stage",id:"g-"+x.id},
+  el("div",{class:"num"}, el("span",{},x.e), String(i+1).padStart(2,"0")),
+  el("div",{}, el("h3",{},x.q),
+    el("div",{class:"two"},
+      el("div",{class:"g"}, el("p",{class:"lbl"},"📉 Gary"), el("p",{style:"margin:0"},x.g), el("span",{class:"src"},"📺 "+x.src)),
+      el("div",{class:"y"}, el("p",{class:"lbl"},"✈️ Me"), el("p",{style:"margin:0;color:var(--muted)"},x.p), el("p",{style:"margin:8px 0 0"}, el("a",{href:"#m-"+x.id},"✍️ Write mine →"))))))));
+
+// --- My stages ---
+const M = document.getElementById("my-stages");
+STAGES.forEach((x,i)=>{
+  const mk = (key,label,def) => { const r=el("input",{type:"range",min:"0",max:"10",step:"1",id:key+x.id,"aria-label":label+" for stage "+(i+1)}); const out=el("b",{}); const v=st.data[key+x.id]; r.value = v!=null? v : def; out.textContent = v!=null? v : "–";
+    r.oninput=()=>{ st.data[key+x.id]=+r.value; out.textContent=r.value; st.save(); drawArc(); }; return el("div",{}, el("label",{for:key+x.id}, el("span",{},label), out), r); };
+  M.append(el("article",{class:"stage",id:"m-"+x.id},
+    el("div",{class:"num"}, el("span",{},x.e), String(i+1).padStart(2,"0")),
+    el("div",{}, el("h3",{},"✈️ "+x.q),
+      el("div",{class:"mine",style:"border-top:0"},
+        el("label",{for:"t-"+x.id},"💡 "+x.p),
+        bound(st,"t:"+x.id,"textarea",{id:"t-"+x.id,maxlength:"2000",placeholder:"✍️ The real moment: when, where, who was there, what happened…"}),
+        el("div",{class:"sliders"}, mk("m:","💷 Money and status",5), mk("n:","🧭 Meaning",5))))));
+});
+
+// --- Three lengths ---
+const LENS=[
+ {id:"one", h:"⚡ The one-liner (about 10 seconds)", g:"“I grew up poor in Ilford, became Citibank's most profitable trader, and quit when I realised I was getting rich betting on ordinary people getting poorer.” (my paraphrase of how he uses it)", ph:"I [where you started], [your win], and [your turn + mission]."},
+ {id:"thirty", h:"⏱️ The 30-second version", g:"Ilford, then LSE among millionaires' kids, then the 2008 crash, then the 2011 win, then quitting, then Oxford, then the mission. One sentence for each.", ph:"Five or six sentences: start, talent, crisis, win, turn, mission."},
+ {id:"full", h:"🎤 The full story (3–5 minutes)", g:"His Cambridge book-launch speech: he reads a written piece about Ilford, then walks through every stage with scenes like the plimsolls in the sea and the green Lehman duffel bags.", ph:"All 10 stages, each with one vivid scene."},
+];
+const LEN = document.getElementById("len");
+LENS.forEach(l=>{
+  const ta = bound(st,"len:"+l.id,"textarea",{id:"len-"+l.id,maxlength:"6000",placeholder:"✍️ "+l.ph,style:l.id==="full"?"min-height:160px":""});
+  const draft = el("button",{class:"btn ghost sm",type:"button",onclick:()=>{
+    const t = k => (st.data["t:"+k]||"").trim();
+    let d="";
+    if(l.id==="one") d=[t("start"),t("win"),t("mission")].filter(Boolean).join(" … ");
+    else if(l.id==="thirty") d=["start","talent","crisis","win","turn","mission"].map(t).filter(Boolean).join(" ");
+    else d=STAGES.map((x,i)=>t(x.id)? `${i+1}. ${x.e} ${t(x.id)}`:"").filter(Boolean).join("\n\n");
+    if(!d){ S.textContent="✋ Write some of your stages first, then draft."; S.className="status err"; return; }
+    if(ta.value.trim() && ta.dataset.armed!=="1"){ ta.dataset.armed="1"; S.textContent="✋ Click ✨ again to replace what you wrote."; S.className="status err"; return; }
+    ta.dataset.armed=""; ta.value=d; st.data["len:"+l.id]=d; st.save(); }},"✨ Draft from my stages");
+  LEN.append(el("div",{class:"len"}, el("h3",{},l.h), el("div",{class:"g"},"📉 Gary: "+l.g), el("label",{class:"src",for:"len-"+l.id,style:"margin:0 0 6px"},"✈️ Mine"), ta, el("div",{class:"row",style:"margin-top:8px"},draft)));
+});
+
+drawArc();
+
+const S=document.getElementById("status");
+function collect(){
+  return { stages: STAGES.map(x=>({id:x.id, question:x.q, text:(st.data["t:"+x.id]||"").trim(), money:st.data["m:"+x.id], meaning:st.data["n:"+x.id]})).filter(x=>x.text||x.money!=null||x.meaning!=null),
+           lengths: Object.fromEntries(LENS.map(l=>[l.id,(st.data["len:"+l.id]||"").trim()])) };
+}
+function asText(p){
+  const L=["# My origin story",""];
+  p.stages.forEach(s=>L.push(`## ${s.question}`, s.text||"(not written)", `money ${s.money??"–"}/10 · meaning ${s.meaning??"–"}/10`, ""));
+  L.push("## One-liner", p.lengths.one||"", "", "## 30 seconds", p.lengths.thirty||"", "", "## Full", p.lengths.full||"");
+  return L.join("\n");
+}
+document.getElementById("send").onclick=()=>{ const p=collect(); if(!p.stages.length && !Object.values(p.lengths).some(Boolean)){ S.textContent="✋ Nothing to send yet."; S.className="status err"; return; } send("origin",p,S); };
+document.getElementById("copy").onclick=()=>copy(asText(collect()),S);
+</script>
+</body>
+</html>

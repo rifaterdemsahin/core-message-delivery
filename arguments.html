@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💬 Arguments — Gary on AI vs. Delivery Pilots</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1d212a;--ink:#e9ecf1;--muted:#9aa3b2;--line:#2a2f3a;--gary:#ef6f6c;--you:#5cc8a8;--accent:#f5b83d}
+  @media (prefers-color-scheme: light){:root{--bg:#faf8f4;--panel:#fff;--panel2:#f3f0ea;--ink:#1b1d22;--muted:#5d6472;--line:#e3ded4;--gary:#c2413e;--you:#1f8a6c;--accent:#b7790c}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:14px 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--muted);max-width:820px;margin:0;font-size:17px}
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  .who div{padding:14px 18px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+  .who .g{border-top:4px solid var(--gary)} .who .y{border-top:4px solid var(--you)}
+  .who b{display:block;font-size:17px}
+  .who span{color:var(--muted);font-size:14px}
+  main{padding:30px 0 20px}
+  .arg{scroll-margin-top:72px;border:1px solid var(--line);border-radius:12px;margin:0 0 22px;background:var(--panel2);overflow:hidden}
+  .arg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+  .arg-head h2{font-size:18px;margin:0}
+  .tag{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:20px;white-space:nowrap}
+  .tag.agree{background:color-mix(in srgb,var(--you) 18%,transparent);color:var(--you)}
+  .tag.clash{background:color-mix(in srgb,var(--gary) 18%,transparent);color:var(--gary)}
+  .tag.extend{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+  .sides{display:grid;grid-template-columns:1fr 1fr}
+  .side{padding:18px 20px;background:var(--panel)}
+  .side.g{border-right:1px solid var(--line);border-left:4px solid var(--gary)}
+  .side.y{border-left:4px solid var(--you)}
+  .side h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .side p{margin:0 0 10px}
+  .side blockquote{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--line);color:var(--muted);font-style:italic;font-size:14.5px}
+  .fb{padding:14px 20px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+  .votes{display:flex;flex-wrap:wrap;gap:8px}
+  .votes button{font:inherit;font-size:14px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  .votes button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+  textarea{width:100%;min-height:72px;font:inherit;font-size:15px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  label.l{font-size:13px;color:var(--muted)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{font:600 14px/1 inherit;font-family:inherit;padding:10px 16px;border-radius:8px;border:0;background:var(--accent);color:#111;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .status{font-size:13.5px;color:var(--muted)}
+  .status.ok{color:var(--you)} .status.err{color:var(--gary)}
+  .overall{border:2px solid var(--accent);border-radius:12px;padding:22px;background:var(--panel);margin-top:10px}
+  .overall h2{margin:0 0 6px}
+  input[type=text]{width:100%;max-width:380px;font:inherit;font-size:15px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  .sticky{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 0;z-index:5}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:13.5px}
+  @media (max-width:760px){.sides,.who{grid-template-columns:1fr}.side.g{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<link rel="stylesheet" href="/site.css">
+<script src="/menu.js" defer></script>
+<script src="/embed.js" defer></script>
+<script src="/comments.js" defer></script>
+</head>
+<body>
+<nav id="site-menu"></nav>
+<header><div class="wrap">
+  <h1>💬 The argument: does rapid AI <span style="color:var(--accent)">raise skill expectations</span>?</h1>
+  <p class="lede">On the left is Gary Stevenson's case, taken from <a href="https://www.youtube.com/watch?v=DBvrwWoyYQM" style="color:var(--accent)">“Will AI destroy the economy?”</a> (<a href="transcripts/15-DBvrwWoyYQM.md" style="color:var(--accent)">transcript</a>). On the right is a possible case for Delivery Pilots. Under each pair you can vote, rewrite your side in your own words, and leave a comment. ✍️ Every comment is saved to the server, so it reaches me in chat.</p>
+  <div style="max-width:640px;margin:22px 0 0"><div data-yt="DBvrwWoyYQM" data-title="Gary #15: Will AI destroy the economy?"></div></div>
+  <div class="who">
+    <div class="g"><b>📉 Gary Stevenson</b><span>AI's gains go to whoever owns it. Unless workers organise, wages fall.</span></div>
+    <div class="y"><b>✈️ Delivery Pilots (you)</b><span>AI raises the bar. Pilots with courage build with it, fix it and adapt.</span></div>
+  </div>
+</div></header>
+
+<main>
+<div class="wrap">
+  <figure class="diagram"><h3>🗺️ Same starting point, two chains of argument</h3><svg viewBox="0 0 1100 440" role="img" aria-label="Two causal chains from 'Rapid AI boosts productivity': Gary's leads through fewer junior hires and gains to owners to falling wages unless workers organise; yours leads through 10x output and 10x mistakes to judgment and courage becoming scarce and rewarded"><marker id="mF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mark-m"/></marker><marker id="mFg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mark-g"/></marker><marker id="mFy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mark-y"/></marker><rect x="350" y="14" width="400" height="60" rx="10" class="d-acc"/><text x="550.0" y="40.0" text-anchor="middle" class="d-t">🤖 Rapid AI boosts productivity</text><text x="550.0" y="60.0" text-anchor="middle" class="d-s">both sides agree on this</text><path d="M450,74 C450,92 480,90 480,106" class="d-line-gary" marker-end="url(#mFg)"/><path d="M650,74 C650,92 620,90 620,106" class="d-line-you" marker-end="url(#mFy)"/><rect x="40" y="110" width="480" height="60" rx="10" class="d-gary"/><text x="280.0" y="136.0" text-anchor="middle" class="d-t">👶 Fewer junior hires</text><text x="280.0" y="156.0" text-anchor="middle" class="d-s">“pretty bad, but incredibly easy”</text><rect x="580" y="110" width="480" height="60" rx="10" class="d-you"/><text x="820.0" y="136.0" text-anchor="middle" class="d-t">📦 Expected output ×10</text><text x="820.0" y="156.0" text-anchor="middle" class="d-s">the backlog finally looks reachable</text><path d="M280,170 L280,188" class="d-line-gary" marker-end="url(#mFg)"/><path d="M820,170 L820,188" class="d-line-you" marker-end="url(#mFy)"/><rect x="40" y="190" width="480" height="60" rx="10" class="d-gary"/><text x="280.0" y="216.0" text-anchor="middle" class="d-t">🛒 No wealthy buyer for the extra output</text><text x="280.0" y="236.0" text-anchor="middle" class="d-s">the middle class is squeezed</text><rect x="580" y="190" width="480" height="60" rx="10" class="d-you"/><text x="820.0" y="216.0" text-anchor="middle" class="d-t">💥 Mistakes to catch ×10</text><text x="820.0" y="236.0" text-anchor="middle" class="d-s">someone must own AI output</text><path d="M280,250 L280,268" class="d-line-gary" marker-end="url(#mFg)"/><path d="M820,250 L820,268" class="d-line-you" marker-end="url(#mFy)"/><rect x="40" y="270" width="480" height="60" rx="10" class="d-gary"/><text x="280.0" y="296.0" text-anchor="middle" class="d-t">💰 Gains flow to owners</text><text x="280.0" y="316.0" text-anchor="middle" class="d-s">productivity ≠ wages</text><rect x="580" y="270" width="480" height="60" rx="10" class="d-you"/><text x="820.0" y="296.0" text-anchor="middle" class="d-t">🔧 Judgment + courage become scarce</text><text x="820.0" y="316.0" text-anchor="middle" class="d-s">the entry ticket moves up</text><path d="M280,330 L280,348" class="d-line-gary" marker-end="url(#mFg)"/><path d="M820,330 L820,348" class="d-line-you" marker-end="url(#mFy)"/><rect x="40" y="350" width="480" height="60" rx="10" class="d-gary"/><text x="280.0" y="376.0" text-anchor="middle" class="d-t">📉 Wages fall… unless workers organise ✊</text><text x="280.0" y="396.0" text-anchor="middle" class="d-s">the outcome depends on what we do</text><rect x="580" y="350" width="480" height="60" rx="10" class="d-you"/><text x="820.0" y="376.0" text-anchor="middle" class="d-t">✈️ Pilots who clear the bar get the reward</text><text x="820.0" y="396.0" text-anchor="middle" class="d-s">so build, fix and adapt together ✊</text><text x="40" y="100" class="d-k" style="fill:var(--gary,var(--red))">📉 GARY: WHO GETS THE GAINS</text><text x="1060" y="100" text-anchor="end" class="d-k" style="fill:var(--you,var(--accent2))">✈️ YOU: WHAT THE JOB NOW DEMANDS</text></svg><figcaption>You both start from the same fact. Gary follows the money and asks who captures the gains. You follow the work and ask what it now takes to do it well. The chains meet at the end: in both, the outcome depends on people acting together.</figcaption></figure>
+  <figure class="diagram"><h3>🧩 Where you stand against Gary: all 8 arguments</h3><svg viewBox="0 0 1100 280" role="img" aria-label="Three columns: agree (entry-level work, Industrial Revolution myth), extends (pretty bad but easy, organise, accountability, ways of working), clash (productivity and wages, who buys the output)"><rect x="20" y="14" width="340" height="46" rx="10" class="d-you"/><text x="190.0" y="42.0" text-anchor="middle" class="d-t">🤝 Agree</text><a href="#juniors"><rect x="20" y="76" width="340" height="40" rx="20" class="d-box"/><text x="190" y="101" text-anchor="middle" class="d-t" style="font-size:14px">👶 Entry-level work</text></a><a href="#industrial"><rect x="20" y="124" width="340" height="40" rx="20" class="d-box"/><text x="190" y="149" text-anchor="middle" class="d-t" style="font-size:14px">🏭 Industrial Revolution myth</text></a><rect x="380" y="14" width="340" height="46" rx="10" class="d-acc"/><text x="550.0" y="42.0" text-anchor="middle" class="d-t">➕ You extend his point</text><a href="#quality"><rect x="380" y="76" width="340" height="40" rx="20" class="d-box"/><text x="550" y="101" text-anchor="middle" class="d-t" style="font-size:14px">🔧 Pretty bad, but easy</text></a><a href="#fight"><rect x="380" y="124" width="340" height="40" rx="20" class="d-box"/><text x="550" y="149" text-anchor="middle" class="d-t" style="font-size:14px">✊ Gains go to those who organise</text></a><a href="#courage"><rect x="380" y="172" width="340" height="40" rx="20" class="d-box"/><text x="550" y="197" text-anchor="middle" class="d-t" style="font-size:14px">🦁 Accountability can't be automated</text></a><a href="#adapt"><rect x="380" y="220" width="340" height="40" rx="20" class="d-box"/><text x="550" y="245" text-anchor="middle" class="d-t" style="font-size:14px">🔁 Ways of working</text></a><rect x="740" y="14" width="340" height="46" rx="10" class="d-gary"/><text x="910.0" y="42.0" text-anchor="middle" class="d-t">⚔️ Clash</text><a href="#marginal"><rect x="740" y="76" width="340" height="40" rx="20" class="d-box"/><text x="910" y="101" text-anchor="middle" class="d-t" style="font-size:14px">🍪 Will productivity raise wages?</text></a><a href="#customer"><rect x="740" y="124" width="340" height="40" rx="20" class="d-box"/><text x="910" y="149" text-anchor="middle" class="d-t" style="font-size:14px">🛒 Who buys the extra output?</text></a></svg><figcaption>Click a chip to jump to that argument. Most of your case builds on Gary's rather than fighting it. The two real clashes are about wages and demand, which is where your on-camera argument will be won or lost.</figcaption></figure>
+  <h2 style="margin:34px 0 14px">⚔️ Argument by argument</h2>
+</div>
+<div class="wrap" id="args"></div>
+
+<div class="wrap">
+  <section class="overall" id="overall">
+    <h2>📝 Overall feedback</h2>
+    <p class="status" style="margin:0 0 12px">What's missing? Which argument would you lead with on camera? Anything you'd cut?</p>
+    <div class="fb" style="padding:0;border:0">
+      <label class="l" for="name">👤 Your name (optional)</label>
+      <input type="text" id="name" maxlength="80" placeholder="e.g. Alex">
+      <label class="l" for="overall-text">💭 Your feedback</label>
+      <textarea id="overall-text" maxlength="5000" placeholder="Overall thoughts, new arguments, a story you want to use…"></textarea>
+    </div>
+  </section>
+</div>
+</main>
+
+<div class="sticky"><div class="wrap row">
+  <button class="btn" id="send">📨 Send all feedback</button>
+  <button class="btn ghost" id="copy">📋 Copy as text</button>
+  <span class="status" id="status">Your drafts are kept in this browser until you send them.</span>
+</div></div>
+
+<footer><div class="wrap">Gary's positions are paraphrased from his public video, with short quotes for commentary. This page isn't affiliated with or endorsed by Gary Stevenson or Gary's Economics.</div></footer>
+
+<script>
+const ARGS = [
+  { id:"juniors", title:"👶 What happens to entry-level work", rel:"agree",
+    gary:"AI is replacing junior staff, and he admits it happens in his own business. AI is “pretty bad but incredibly easy”, so companies stop hiring the people who used to do first drafts and research. Youth unemployment rises and wages get pushed down.",
+    q:"I don't need that researcher now, and I'm not hiring as many workers.",
+    you:"Agreed, the old entry tasks are going. That's exactly why the bar rises: a junior's first job is now reviewing, correcting and owning AI output. The entry ticket used to be “can do the task”. Now it's “can judge whether the task was done right”." },
+  { id:"quality", title:"🔧 “Pretty bad, but incredibly easy”", rel:"extend",
+    gary:"He uses AI for research and says the answers are often rubbish, but it's so much faster that it still wins. Cheap, fast and mediocre replaces expensive and careful.",
+    q:"I'm aware that often it's a bit rubbish. But it is much quicker.",
+    you:"If output is cheap and often wrong, the scarce skill is fixing it. Someone has to catch the confident mistake before it ships. That's the Fix AI pilot, and it's harder than doing the work by hand, because you have to spot errors you didn't make." },
+  { id:"marginal", title:"🍪 Will productivity raise wages? (the biscuit factory)", rel:"clash",
+    gary:"Textbook theory says workers are paid their marginal product: if AI makes a worker produce 150 biscuits instead of 100, competition should push their pay up. He presents this theory, then argues it doesn't hold in practice.",
+    q:"If I don't raise their wages, somebody else is going to poach them from me.",
+    you:"The theory doesn't fail evenly. The people whose pay goes up are the ones who can actually steer AI to 150 biscuits without burning the factory down. Expectations rise for everyone, rewards rise only for those who clear the new bar. So the skill gap becomes the pay gap." },
+  { id:"industrial", title:"🏭 The Industrial Revolution myth", rel:"agree",
+    gary:"“Short-term friction, long-term good for everyone” is oversimplified. Factories boomed (one East London match factory made 300 million matches a day) while workers lived in poverty for generations.",
+    q:"This reading of the Industrial Revolution… is perhaps a little bit misleading and a little bit oversimplified.",
+    you:"Agreed. Waiting for the long run is not a strategy. Delivery people who just sit out the transition won't be rescued by history. Adapting now, deliberately, is the only version of “it worked out in the end” you can control." },
+  { id:"customer", title:"🛒 Who buys all the extra output?", rel:"clash",
+    gary:"Past booms only lifted wages because someone with wealth could buy the extra output: colonial markets, then the Western middle class buying Chinese goods. Today the middle class is squeezed, so AI productivity turns into profits for owners, not wages.",
+    q:"Is there a group of people in our society that is able and willing to respond to that?",
+    you:"Inside organisations the “buyer” is the backlog. There's no shortage of work. Every company has years of undelivered change, and AI makes it look reachable. That's why expectations jump: leaders now expect 10× delivery from the same team. The demand for skilled pilots is real, even if the macro picture is grim." },
+  { id:"fight", title:"✊ Gains go to those who organise", rel:"extend",
+    gary:"Wages rose historically because labour movements fought for their share. Whether AI makes life better or worse depends on what ordinary people build together.",
+    q:"It depends on what you do. It depends on what we do, and it depends on what we build.",
+    you:"Same logic, at team level. Pilots don't upskill alone: guilds, pairing, shared prompt libraries, open post-mortems on AI failures. Courage is collective: teams that admit “the AI got this wrong” in public learn faster than teams that hide it." },
+  { id:"courage", title:"🦁 Accountability can't be automated", rel:"extend",
+    gary:"Gary doesn't make this argument directly. His focus is distribution: who captures the gains.",
+    q:"",
+    you:"A model can write the change but it can't be accountable for it. When it breaks production, a human has to stand up and say “I shipped it, I'll fix it.” That takes courage, and it's the part of the job AI raises rather than removes. Expectations go up, so does the nerve required." },
+  { id:"adapt", title:"🔁 Ways of working must be rewritten", rel:"extend",
+    gary:"Not his focus either. He argues at the level of the whole economy, not at the level of how teams work day to day.",
+    q:"",
+    you:"Estimates, sprints, code review, definition of done: all designed for human-speed output. When a 5-day task takes an hour, the old process becomes the bottleneck. Adapt pilots redesign the process itself: smaller batches, review-first, tests before generation, and a human on the controls." },
+];
+
+const KEY = "cmd-arguments-draft-v1";
+const draft = JSON.parse(localStorage.getItem(KEY) || "{}");
+const relLabel = {agree:"🤝 Agree", clash:"⚔️ Clash", extend:"➕ Extends"};
+const root = document.getElementById("args");
+
+function el(tag, attrs={}, ...kids){ const e=document.createElement(tag); for(const[k,v] of Object.entries(attrs)){ if(k==="class") e.className=v; else e.setAttribute(k,v);} for(const k of kids){ if(k!=null) e.append(k);} return e; }
+
+for (const a of ARGS) {
+  const d = draft[a.id] || {};
+  const g = el("div",{class:"side g"}, el("h3",{},"📉 Gary's argument"), el("p",{},a.gary));
+  if (a.q) g.append(el("blockquote",{},"“"+a.q+"”"));
+  const y = el("div",{class:"side y"}, el("h3",{},"✈️ Your possible argument"), el("p",{},a.you));
+  const votes = el("div",{class:"votes"});
+  for (const [v,lab] of [["strong","💪 Strong, keep it"],["tweak","✏️ Needs work"],["drop","🗑️ Drop it"],["gary","📉 Gary wins this one"]]) {
+    const b = el("button",{type:"button","aria-pressed": String(d.vote===v), "data-v":v}, lab);
+    b.onclick = () => { const cur = (draft[a.id]||{}).vote; save(a.id,"vote", cur===v? "" : v); votes.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", String(x.dataset.v===((draft[a.id]||{}).vote)))); };
+    votes.append(b);
+  }
+  const rw = el("textarea",{maxlength:"3000",placeholder:"✍️ Rewrite your side in your own words…","aria-label":"Rewrite: "+a.title});
+  rw.value = d.rewrite || ""; rw.oninput = () => save(a.id,"rewrite",rw.value);
+  const cm = el("textarea",{maxlength:"3000",placeholder:"💬 Comment: a story, a counter-argument, a stat to add…","aria-label":"Comment: "+a.title});
+  cm.value = d.comment || ""; cm.oninput = () => save(a.id,"comment",cm.value);
+  const fb = el("div",{class:"fb"}, votes, el("label",{class:"l"},"✍️ Your version"), rw, el("label",{class:"l"},"💬 Comment"), cm);
+  root.append(el("article",{class:"arg",id:a.id},
+    el("div",{class:"arg-head"}, el("h2",{},a.title), el("span",{class:"tag "+a.rel}, relLabel[a.rel])),
+    el("div",{class:"sides"}, g, y), fb));
+}
+
+const nameEl = document.getElementById("name"), overallEl = document.getElementById("overall-text");
+nameEl.value = draft._name || ""; overallEl.value = draft._overall || "";
+nameEl.oninput = () => { draft._name = nameEl.value; persist(); };
+overallEl.oninput = () => { draft._overall = overallEl.value; persist(); };
+
+function save(id,k,v){ draft[id] = draft[id] || {}; draft[id][k] = v; persist(); }
+function persist(){ localStorage.setItem(KEY, JSON.stringify(draft)); }
+
+function payload(){
+  const items = ARGS.map(a => ({id:a.id, title:a.title, ...(draft[a.id]||{})}))
+    .filter(x => x.vote || (x.rewrite||"").trim() || (x.comment||"").trim());
+  return { name:(draft._name||"").trim(), overall:(draft._overall||"").trim(), items };
+}
+function asText(p){
+  const lines = ["Feedback on the arguments page" + (p.name? " — from "+p.name : ""), ""];
+  for (const x of p.items) {
+    lines.push("## "+x.title);
+    if (x.vote) lines.push("Vote: "+x.vote);
+    if ((x.rewrite||"").trim()) lines.push("My version: "+x.rewrite.trim());
+    if ((x.comment||"").trim()) lines.push("Comment: "+x.comment.trim());
+    lines.push("");
+  }
+  if (p.overall) lines.push("## Overall", p.overall);
+  return lines.join("\n");
+}
+const status = document.getElementById("status");
+function setStatus(t,c){ status.textContent=t; status.className="status "+(c||""); }
+
+document.getElementById("send").onclick = async () => {
+  const p = payload();
+  if (!p.items.length && !p.overall) { setStatus("✋ Nothing to send yet. Vote or write something first.","err"); return; }
+  setStatus("⏳ Sending…");
+  try {
+    const r = await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});
+    if (!r.ok) throw new Error("HTTP "+r.status);
+    setStatus("✅ Sent. Tell Claude “read my feedback” in chat and it'll pick it up.","ok");
+  } catch(e) { setStatus("⚠️ Couldn't send ("+e.message+"). Use 📋 Copy as text and paste it into chat.","err"); }
+};
+document.getElementById("copy").onclick = async () => {
+  const t = asText(payload());
+  try { await navigator.clipboard.writeText(t); setStatus("📋 Copied. Paste it into chat.","ok"); }
+  catch { setStatus("⚠️ Clipboard blocked by the browser.","err"); }
+};
+</script>
+</body>
+</html>

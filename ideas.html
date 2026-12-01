@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💡 Counter-video ideas — R.A.I.S.E.</title>
+<link rel="stylesheet" href="/page.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/menu.js" defer></script>
+<script src="/kit.js"></script>
+<script src="/embed.js" defer></script>
+<style>
+  .raise{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:24px 0 0}
+  .raise div{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 12px;text-align:center}
+  .raise b{display:block;font-size:34px;line-height:1;color:var(--accent);font-weight:900}
+  .raise span{display:block;font-weight:700;margin-top:6px}
+  .raise small{color:var(--muted);font-size:12.5px}
+  .idea{display:grid;grid-template-columns:340px 1fr;border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden;margin:0 0 20px;scroll-margin-top:72px}
+  .idea .left{padding:16px;background:var(--panel);border-right:1px solid var(--line)}
+  .idea .left .lbl{margin-top:10px}
+  .idea .right{padding:16px 20px}
+  .idea h3{margin:2px 0 6px;font-size:21px;line-height:1.25}
+  .idea .no{font:700 12px ui-monospace,Menlo,monospace;color:var(--accent)}
+  .idea .hook{margin:6px 0 12px;padding:10px 14px;border-left:3px solid var(--you);background:var(--panel);border-radius:0 8px 8px 0;font-size:15.5px}
+  .idea ul{margin:0 0 10px;padding-left:20px}
+  .idea li{margin:2px 0}
+  .idea .letters{display:flex;gap:4px;margin:6px 0 0}
+  .idea .letters i{font-style:normal;font:700 11px ui-monospace,Menlo,monospace;width:22px;height:22px;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+  .idea .letters i.on{background:var(--accent);color:#111;border-color:var(--accent)}
+  .votes{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+  .votes button{font:inherit;font-size:13.5px;padding:5px 11px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  .votes button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+  .filters button{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  .filters button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+  @media (max-width:900px){.idea{grid-template-columns:1fr}.idea .left{border-right:0;border-bottom:1px solid var(--line)}.raise{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script src="/comments.js" defer></script>
+</head>
+<body>
+<nav id="site-menu"></nav>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">💡 Counter-video ideas</div>
+  <h1>16 Gary videos, 16 counter-videos for you</h1>
+  <p class="lede">Gary's channel works because every topic is a doorway to one message. Each of his 16 most-viewed videos is matched below with a counter-video you could make on the same pattern and the same kind of title, landing on your message instead of his. Watch his version, steal the structure, and make it about AI and delivery.</p>
+  <div class="raise" aria-label="R.A.I.S.E.">
+    <div><b>R</b><span>Rapid</span><small>AI moves every month</small></div>
+    <div><b>A</b><span>AI</span><small>the engine, not the pilot</small></div>
+    <div><b>I</b><span>Increases</span><small>output expected ×10</small></div>
+    <div><b>S</b><span>Skills</span><small>build · fix · adapt</small></div>
+    <div><b>E</b><span>Expectations</span><small>the bar keeps rising</small></div>
+  </div>
+</div></header>
+
+<main>
+<section class="block"><div class="wrap">
+  <h2>🎬 The 16 counter-videos</h2>
+  <p class="sub">Each idea has a hook (beat 1–2), the flip, numbers and story (beats 4–6), and the close. The R·A·I·S·E letters show which part of the message the video drives home. Vote on each, add notes, and filter to your shortlist.</p>
+  <div class="filters" id="filters"></div>
+  <div id="ideas"></div>
+</div></section>
+
+<section class="block" id="own"><div class="wrap">
+  <h2>➕ My own counter-video ideas</h2>
+  <p class="sub">Got a better one? Use the same formula: <b>a Gary-style title + a news hook + one number + one story + Build it. Fix it. Adapt.</b></p>
+  <article class="card"><div class="mine" style="border-top:0">
+    <div class="list" id="own-list"></div>
+    <label for="o-t">🎬 Title</label><input type="text" id="o-t" maxlength="200" placeholder="e.g. Why your AI pilot project will fail in 90 days">
+    <label for="o-h">🪝 Hook and outline</label><textarea id="o-h" maxlength="3000" placeholder="Hook, flip, the number, the story, the close…"></textarea>
+    <div class="row"><button class="btn sm" id="o-add" type="button">➕ Add idea</button></div>
+  </div></article>
+</div></section>
+</main>
+
+<div class="sticky"><div class="wrap row">
+  <button class="btn" id="send">📨 Send my shortlist to Claude</button>
+  <button class="btn ghost" id="copy">📋 Copy shortlist</button>
+  <a class="btn ghost" href="/mine.html">✈️ See my whole message</a>
+  <span class="status" id="status">Saved in this browser.</span>
+</div></div>
+
+<footer><div class="wrap">Embedded videos are Gary Stevenson's, played from YouTube. The counter-video ideas are original suggestions for the Delivery Pilot message. This page isn't affiliated with or endorsed by Gary Stevenson or Gary's Economics.</div></footer>
+
+<script>
+const {el, store, send, copy} = Kit;
+const st = store("cmd-ideas-v1");
+st.data.votes = st.data.votes || {}; st.data.notes = st.data.notes || {}; st.data.own = st.data.own || [];
+
+const IDEAS = [
+ {n:1, yt:"wPoXOwiEfrQ", gary:"What does Elon Musk want?", title:"What does your CEO want from AI?", r:"AIE",
+  hook:"Every leadership deck now says “AI-first.” Today we're going to explain what that actually means for you.",
+  flip:"They don't want fewer people. They want ten times the output from the same people.", num:"Same headcount, a roadmap ten times longer: that's the real AI strategy.", story:"The all-hands where “AI-first” was announced, and what changed on Monday.", close:"Know what they want, and be the Pilot who can deliver it."},
+ {n:2, yt:"a-ohZ74hdeI", gary:"How To Get Rich", title:"How to get promoted in the age of AI", r:"SE",
+  hook:"The question I get asked most: “how do I move up when AI does half my job?”",
+  flip:"Working harder doesn't get you promoted any more. Judging AI output better does.", num:"There are only two ways up now: ship more with AI, or be the person who catches what it gets wrong.", story:"Two engineers, same team: one generated more, one reviewed better. Who got promoted?", close:"Build it. Fix it. Adapt. That's the new promotion criteria."},
+ {n:3, yt:"Oi265I48MdI", gary:"The Iran economic shock is coming. How to protect yourself", title:"The AI skills shock is coming. How to protect yourself", r:"RISE",
+  hook:"I've been away building with AI for six months, and the bar has moved more than the news is telling you.",
+  flip:"It's not “will AI take jobs?” It's that the job you have will need different skills by next year.", num:"Five skills, ranked by how fast expectations are rising for each.", story:"A job spec from 2023 next to the same role in 2026.", close:"Protect yourself by building the new skills before you're asked for them."},
+ {n:4, yt:"IwEVYlkopTY", gary:"Why aren't we all getting rich from compound interest?", title:"Why isn't AI productivity making your job easier?", r:"IE",
+  hook:"Everyone says AI saves you hours. So why are you working longer than ever?",
+  flip:"Productivity doesn't give you time back. It compounds into expectations.", num:"5 days becomes 1 hour, so 1 feature a sprint becomes 10, and 1 review becomes 10.", story:"The sprint where we finished early, and got four more tickets that afternoon.", close:"AI raises the bar. Pilots clear it."},
+ {n:5, yt:"T-1s9AykUyU", gary:"The week Trump nearly crashed the world economy", title:"The week AI nearly crashed our release", r:"S",
+  hook:"I wasn't going to make a video this week. Then an AI-written change took down production.",
+  flip:"The tests passed. The code looked fine. That was the problem.", num:"How many lines of the change a human actually read: [N] of [M].", story:"Minute by minute: the incident, the silence, the engineer who said “I shipped it, I'll fix it.”", close:"Fix AI is a skill, and it takes courage."},
+ {n:6, yt:"XCnImxVWbvc", gary:"Why Labour and Trump will both fail", title:"Why “ban AI” teams and “AI-first” teams will both fail", r:"AS",
+  hook:"Two kinds of teams right now: the ones banning AI, and the ones going all-in. Both are going to fail.",
+  flip:"One refuses the engine. The other takes their hands off the controls.", num:"Delivery speed and quality for each, compared.", story:"Two teams I've worked with, one of each.", close:"The answer is Pilots: AI in the engine, a human on the controls."},
+ {n:7, yt:"-k6czLUdJPI", gary:"Why money obsession is keeping you poor", title:"Why tool obsession is keeping you junior", r:"S",
+  hook:"Copilot, Cursor, Claude, agents. Forget about the tools.",
+  flip:"The tools change every month. Judgment doesn't.", num:"How many AI tools you've tried this year vs. how many outcomes you shipped with them.", story:"The person with the best prompt library who still couldn't ship.", close:"Real outcomes, real users, real accountability."},
+ {n:8, yt:"kNUNR2NZvFM", gary:"The Future of House Prices", title:"The future of delivery salaries", r:"IE",
+  hook:"Everyone predicted AI would crash tech salaries. That hasn't quite happened. Today: why, and what happens next.",
+  flip:"Pay isn't falling evenly. It's splitting.", num:"The gap between people who clear the new bar and people who don't.", story:"Two offers I saw this year for the same title.", close:"The skill gap becomes the pay gap, so close yours."},
+ {n:9, yt:"BTlUyS-T-_4", gary:"The REAL reason behind the housing crisis", title:"The REAL reason juniors can't get hired", r:"RIE",
+  hook:"One of the biggest and most misunderstood questions right now: why can't graduates get in?",
+  flip:"It's not that juniors got worse. The entry tasks got automated, so the bar moved up.", num:"Tasks juniors used to learn on, and how many AI does now.", story:"The junior who got hired anyway, and what they did differently.", close:"New ladder: review-first, pair with seniors, learn by fixing."},
+ {n:10, yt:"pUKaB4P5Qns", gary:"Why Your Living Standards Are Falling – The Squeeze Out", title:"The skills squeeze: why you feel behind every month", r:"RE",
+  hook:"While everyone's talking about the latest model launch, the real story is happening to you every month.",
+  flip:"You're not falling behind. The baseline is rising under you.", num:"The release cadence of major AI tools vs. how often your role gets re-defined.", story:"The month I felt most behind, and what fixed it.", close:"It's not your fault. Feeling behind is the starting line."},
+ {n:11, yt:"rAb_p5DCC3E", gary:"How to stop the economy from collapsing", title:"How to stop your team from collapsing under AI expectations", r:"SE",
+  hook:"I've spent months explaining the problem. Today, how we fix it.",
+  flip:"More AI doesn't fix overload. A better way of working does.", num:"Four groups on the whiteboard: leaders, Pilots, juniors, AI, and how the work flows between them.", story:"A team that went from burnout to calm by redesigning review.", close:"Adapt: smaller batches, review-first, a human on the controls."},
+ {n:12, yt:"TSs18iYE20w", gary:"Have I been wrong on the economy the whole time?", title:"Have I been wrong about AI the whole time?", r:"A",
+  hook:"Today, something a bit different: let's audit my own predictions about AI.",
+  flip:"Where I was right, where I was wrong, and what I check now.", num:"My predictions with dates, and the scorecard.", story:"The AI answer that fooled me last month.", close:"Pilots audit themselves first. Then they fly."},
+ {n:13, yt:"m6lObdE3s10", gary:"The games and strategy of rich people. What I learnt at Citibank", title:"The games people play with AI metrics: what I learnt on [programme]", r:"AE",
+  hook:"A story from my career that helped me understand AI hype.",
+  flip:"Lines of code generated and tickets closed: the numbers that look good and mean nothing.", num:"The metric that went up 10× while the outcome stayed flat.", story:"The steering meeting where the dashboard lied.", close:"Measure outcomes, not output."},
+ {n:14, yt:"0jwCLwi_N70", gary:"How to live in a collapsing economy", title:"How to stay human when AI does half your job", r:"SE",
+  hook:"A talk I gave about what it means to be a person doing knowledge work right now.",
+  flip:"The half AI takes is the easy half. What's left is the human half.", num:"What AI does vs. what's left: judgment, trust, accountability, courage.", story:"My origin story: the turn when success stopped making sense.", close:"Be the Pilot. Fly together."},
+ {n:15, yt:"DBvrwWoyYQM", gary:"Will AI destroy the economy?", title:"Will AI destroy delivery jobs? (No, it raises them)", r:"RAISE",
+  hook:"Gary asked whether AI will push wages up or down. Today, the view from the delivery floor.",
+  flip:"He's right about who captures the gains. But inside teams, the bar is rising faster than the jobs are disappearing.", num:"The biscuit factory, applied to delivery: 100 biscuits becomes 150, but who checks the 50?", story:"What happened to our team's roles in the year AI arrived.", close:"R.A.I.S.E.: Rapid AI Increases Skills Expectations. Build it. Fix it. Adapt."},
+ {n:16, yt:"1K187kvyFBw", gary:"Teaching You To Trade", title:"Why I won't just give you my prompts", r:"S",
+  hook:"The most common comment I get: “just share your prompts.”",
+  flip:"Copying prompts is like copying a trade: it works once, then the overconfidence costs you.", num:"Two people, same prompt, very different results.", story:"The friend who copied my AI workflow and shipped a bug to production.", close:"Build judgment, not a prompt library."},
+];
+const LET=["R","A","I","S","E"];
+const VOTES=[["make","🔥 Make it"],["maybe","🤔 Maybe"],["skip","❌ Skip"]];
+let filter="all";
+
+function card(x){
+  const v=st.data.votes[x.n]||"";
+  const vb=el("div",{class:"votes"});
+  VOTES.forEach(([k,l])=>{ const b=el("button",{type:"button","aria-pressed":String(v===k)},l); b.onclick=()=>{ st.data.votes[x.n]= st.data.votes[x.n]===k? "" : k; st.save(); render(); }; vb.append(b); });
+  const note=el("textarea",{maxlength:"2000",placeholder:"✍️ My notes: a better title, my real story, the number I'd use…","aria-label":"Notes for idea "+x.n});
+  note.value=st.data.notes[x.n]||""; note.oninput=()=>{ st.data.notes[x.n]=note.value; st.save(); };
+  return el("article",{class:"idea",id:"idea-"+x.n},
+    el("div",{class:"left"}, el("div",{"data-yt":x.yt,"data-title":x.gary}), el("p",{class:"lbl"},"📉 Gary's #"+x.n), el("div",{style:"font-weight:600"},x.gary),
+      el("a",{href:"/transcripts/"+String(x.n).padStart(2,"0")+"-"+x.yt+".md",style:"font-size:13.5px"},"📄 transcript")),
+    el("div",{class:"right"}, el("div",{class:"no"},"✈️ COUNTER-VIDEO #"+x.n), el("h3",{},x.title),
+      el("div",{class:"letters","aria-label":"R.A.I.S.E. focus: "+x.r.split("").join(", ")}, ...LET.map(L=>el("i",{class:x.r.includes(L)?"on":""},L))),
+      el("p",{class:"hook"},"🪝 “"+x.hook+"”"),
+      el("ul",{}, el("li",{},el("b",{},"🔄 Flip: "),x.flip), el("li",{},el("b",{},"🧮 Number: "),x.num), el("li",{},el("b",{},"🍺 Story: "),x.story), el("li",{},el("b",{},"📣 Close: "),x.close)),
+      vb, note));
+}
+function render(){
+  const F=document.getElementById("filters"); F.replaceChildren();
+  const counts={all:IDEAS.length, make:0, maybe:0, skip:0, none:0}; IDEAS.forEach(x=>{ const v=st.data.votes[x.n]; counts[v||"none"]++; });
+  [["all","🗂️ All"],["make","🔥 Make it"],["maybe","🤔 Maybe"],["none","⬜ Not voted"],["skip","❌ Skipped"]].forEach(([k,l])=>{ const b=el("button",{type:"button","aria-pressed":String(filter===k)},`${l} (${counts[k]})`); b.onclick=()=>{ filter=k; render(); }; F.append(b); });
+  const W=document.getElementById("ideas"); W.replaceChildren(...IDEAS.filter(x=>{ const v=st.data.votes[x.n]||""; return filter==="all"|| (filter==="none"? !v : v===filter); }).map(card));
+  const O=document.getElementById("own-list"); O.replaceChildren();
+  if(!st.data.own.length) O.append(el("div",{class:"empty"},"No ideas of your own yet. Add one below 👇"));
+  st.data.own.forEach((o,i)=>O.append(el("div",{class:"entry"}, el("div",{}, el("b",{},"🎬 "+o.t), o.h? el("div",{},o.h):null), el("button",{type:"button",title:"Remove","aria-label":"Remove",onclick:()=>{ st.data.own.splice(i,1); st.save(); render(); }},"✕"))));
+}
+render();
+document.getElementById("o-add").onclick=()=>{ const t=document.getElementById("o-t"), h=document.getElementById("o-h"); if(!t.value.trim()) return; st.data.own.push({t:t.value.trim(),h:h.value.trim()}); st.save(); t.value=""; h.value=""; render(); };
+
+function collect(){ return { shortlist: IDEAS.filter(x=>st.data.votes[x.n]==="make"||st.data.votes[x.n]==="maybe"||(st.data.notes[x.n]||"").trim()).map(x=>({n:x.n,title:x.title,vote:st.data.votes[x.n]||"",notes:(st.data.notes[x.n]||"").trim()})), own: st.data.own }; }
+const S=document.getElementById("status");
+document.getElementById("send").onclick=()=>{ const p=collect(); if(!p.shortlist.length&&!p.own.length){ S.textContent="✋ Vote 🔥 or 🤔 on some ideas first."; S.className="status err"; return; } send("ideas",p,S); };
+document.getElementById("copy").onclick=()=>{ const p=collect(); copy(["# My counter-video shortlist",""].concat(p.shortlist.map(x=>`- ${x.vote==="make"?"🔥":x.vote==="maybe"?"🤔":"📝"} #${x.n} ${x.title}${x.notes?" — "+x.notes:""}`), p.own.length?["","## My own ideas"].concat(p.own.map(o=>"- "+o.t+(o.h?" — "+o.h:""))):[]).join("\n"),S); };
+</script>
+</body>
+</html>

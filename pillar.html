@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🏛️ Pillar marketing: one big piece, many small ones</title>
+<link rel="stylesheet" href="/page.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/menu.js" defer></script>
+<script src="/kit.js"></script>
+<script src="/comments.js" defer></script>
+<style>
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .three > div{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px}
+  .three h3{margin:0 0 8px}
+  .three p{margin:0;color:var(--muted)}
+  table.map{width:100%;border-collapse:collapse;font-size:15px}
+  table.map th,table.map td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  table.map th{background:var(--panel);font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .todo{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .todo li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:12px 14px}
+  .todo input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+  .todo b{display:block}
+  .todo small{color:var(--muted)}
+  .todo li.done{opacity:.6}
+  .todo li.done b{text-decoration:line-through}
+  .q{display:grid;gap:6px;margin:0 0 14px}
+  .q label{font-weight:700}
+  .q .hint{color:var(--muted);font-size:14px;margin:0}
+  @media (max-width:900px){.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav id="site-menu"></nav>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">🏛️ Pillar marketing</div>
+  <h1>One big piece, many small ones, all saying the same thing</h1>
+  <p class="lede">Pillar marketing means making one substantial piece of content (a long video, a talk, a guide) and cutting it into many smaller pieces: Shorts, clips, posts, quotes, threads. Each small piece links back to the big one, and the big one links back to the core message. Gary Stevenson already works this way, and the Delivery Pilots message is built to fit it.</p>
+</div></header>
+
+<main>
+<section class="block" id="what"><div class="wrap">
+  <h2>🧱 What pillar marketing is</h2>
+  <p class="sub">It has three layers. The higher the layer, the less often it changes.</p>
+  <div class="three">
+    <div><h3>🎯 1. Core message</h3><p>One sentence that never changes. Here: <b>AI raised the bar. Be the pilot.</b></p></div>
+    <div><h3>🏛️ 2. Pillars</h3><p>Three to five themes that hold the message up. Each gets its own long-form pieces. Here: 🛠️ Build with AI · 🔧 Fix AI · 🔁 Adapt.</p></div>
+    <div><h3>✂️ 3. Micro content</h3><p>Shorts, clips, quote cards, LinkedIn posts and threads cut from the pillar pieces. They're made in volume and posted often, and they send people back to the long piece.</p></div>
+  </div>
+  <figure class="diagram">
+    <h3>🌳 From one message to dozens of posts</h3>
+    <svg viewBox="0 0 1100 330" role="img" aria-label="Tree diagram: the core message at the top branches into three pillars, Build, Fix and Adapt. Each pillar has a long-form video, and each video is cut into Shorts, clips and posts, which link back up.">
+      <defs><marker id="pm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mark-m"/></marker>
+      <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mark-a"/></marker></defs>
+      <rect x="400" y="12" width="300" height="60" rx="10" class="d-acc"/><text x="550" y="40" text-anchor="middle" class="d-t">🎯 AI raised the bar. Be the pilot.</text><text x="550" y="60" text-anchor="middle" class="d-s">core message</text>
+      <path d="M480,72 L190,118" class="d-line" marker-end="url(#pm)"/><path d="M550,72 L550,118" class="d-line" marker-end="url(#pm)"/><path d="M620,72 L910,118" class="d-line" marker-end="url(#pm)"/>
+      <rect x="80" y="120" width="220" height="56" rx="10" class="d-you"/><text x="190" y="146" text-anchor="middle" class="d-t">🛠️ Build with AI</text><text x="190" y="165" text-anchor="middle" class="d-s">pillar</text>
+      <rect x="440" y="120" width="220" height="56" rx="10" class="d-you"/><text x="550" y="146" text-anchor="middle" class="d-t">🔧 Fix AI</text><text x="550" y="165" text-anchor="middle" class="d-s">pillar</text>
+      <rect x="800" y="120" width="220" height="56" rx="10" class="d-you"/><text x="910" y="146" text-anchor="middle" class="d-t">🔁 Adapt</text><text x="910" y="165" text-anchor="middle" class="d-s">pillar</text>
+      <rect x="95" y="200" width="190" height="44" rx="8" class="d-box"/><text x="190" y="227" text-anchor="middle" class="d-t">🎬 Long video</text>
+      <rect x="455" y="200" width="190" height="44" rx="8" class="d-box"/><text x="550" y="227" text-anchor="middle" class="d-t">🎬 Long video</text>
+      <rect x="815" y="200" width="190" height="44" rx="8" class="d-box"/><text x="910" y="227" text-anchor="middle" class="d-t">🎬 Long video</text>
+      <path d="M190,176 L190,198" class="d-line" marker-end="url(#pm)"/><path d="M550,176 L550,198" class="d-line" marker-end="url(#pm)"/><path d="M910,176 L910,198" class="d-line" marker-end="url(#pm)"/>
+      <text x="190" y="272" text-anchor="middle" class="d-s">📱 Shorts · 💬 posts · 🖼️ quote cards</text>
+      <text x="550" y="272" text-anchor="middle" class="d-s">📱 Shorts · 💬 posts · 🖼️ quote cards</text>
+      <text x="910" y="272" text-anchor="middle" class="d-s">📱 Shorts · 💬 posts · 🖼️ quote cards</text>
+      <path d="M1040,262 C1080,200 1080,60 704,42" class="d-line-acc d-dash" marker-end="url(#pa)"/>
+      <text x="550" y="312" text-anchor="middle" class="d-s">every small piece ends on the same slogan and points back to its long video</text>
+    </svg>
+    <figcaption>The message stays fixed at the top. Pillars change rarely. Micro content changes every day, and it does the reach work.</figcaption>
+  </figure>
+</div></section>
+
+<section class="block" id="gary"><div class="wrap">
+  <h2>⭐ How Gary already does it</h2>
+  <p class="sub">The pages on this site have been studying a pillar system without naming it.</p>
+  <table class="map">
+    <thead><tr><th>Layer</th><th>Gary Stevenson</th><th>Where it's on this site</th></tr></thead>
+    <tbody>
+      <tr><td>🎯 Core message</td><td>Inequality is squeezing you. Tax wealth, not work.</td><td><a href="/#core">Home · Core message</a></td></tr>
+      <tr><td>🏛️ Pillars</td><td>Tax the rich · cut tax on working people · work together.</td><td><a href="/mine.html">My message · 🧱 The pillars</a></td></tr>
+      <tr><td>🎬 Pillar pieces</td><td>Long-form videos (734K to 2.5M views each), the book, the tour.</td><td><a href="/#videos">Home · The 16 videos</a></td></tr>
+      <tr><td>✂️ Micro content</td><td>Shorts cut from interviews and long videos. One clip from Piers Morgan reached 43M views.</td><td><a href="/short.html">🎞️ The 43M Short</a></td></tr>
+      <tr><td>🔁 Repetition</td><td>A new topic every week, always landing on the same message.</td><td><a href="/why.html#why-numbers">⭐ Why Gary · the recruitment loop</a></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="block" id="project"><div class="wrap">
+  <h2>✈️ How it relates to this project</h2>
+  <p class="sub">This project has been building the top two layers. Pillar marketing is the plan for the bottom one: how the message reaches people.</p>
+  <table class="map">
+    <thead><tr><th>Layer</th><th>Delivery Pilots</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>🎯 Core message</td><td>AI raised the bar. Be the pilot. Slogan: <i>Build it. Fix it. Adapt.</i></td><td>✅ Drafted</td></tr>
+      <tr><td>🏛️ Pillars</td><td>🛠️ Build with AI · 🔧 Fix AI · 🔁 Adapt</td><td>✅ Drafted (the Pilot loop on the home page)</td></tr>
+      <tr><td>🎬 Pillar pieces</td><td>The 16 counter-videos on <a href="/ideas.html">💡 Video ideas</a>, each mapped to R.A.I.S.E.</td><td>⬜ Shortlisted, none recorded yet</td></tr>
+      <tr><td>✂️ Micro content</td><td>Shorts built with the <a href="/short.html#mine">60-second Short</a> template, comebacks as reply clips, beats as posts.</td><td>⬜ Not started</td></tr>
+      <tr><td>📊 Feedback loop</td><td>Comments and questions become the next pillar piece, the way Gary's do.</td><td>🟡 Comment threads exist on the site</td></tr>
+    </tbody>
+  </table>
+  <p>Suggested pillar mapping for the 16 video ideas, so each pillar gets enough long-form pieces:</p>
+  <div class="three">
+    <div><h3>🛠️ Build with AI</h3><p>#1 What does your CEO want from AI? · #2 Promoted in the age of AI · #4 Why isn't AI productivity making your job easier? · #7 Tool obsession keeps you junior · #16 Why I won't just give you my prompts</p></div>
+    <div><h3>🔧 Fix AI</h3><p>#5 The week AI nearly crashed our release · #12 Have I been wrong about AI? · #13 The games people play with AI metrics · #11 Stop your team collapsing under AI expectations</p></div>
+    <div><h3>🔁 Adapt</h3><p>#3 The AI skills shock is coming · #6 “Ban AI” and “AI-first” teams will both fail · #8 Future of delivery salaries · #9 Why juniors can't get hired · #10 The skills squeeze · #14 Stay human · #15 Will AI destroy delivery jobs?</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="todo"><div class="wrap">
+  <h2>✅ What needs to be done</h2>
+  <p class="sub">In order. Ticks save in this browser and show on <a href="/mine.html">My message</a>.</p>
+  <ul class="todo" id="todo-list"></ul>
+</div></section>
+
+<section class="block" id="mine"><div class="wrap">
+  <h2>✈️ Mine: my pillar plan</h2>
+  <p class="sub">Write your own version. It saves in this browser.</p>
+  <div id="qs"></div>
+  <div class="row"><button class="btn" id="send" type="button">📨 Send my plan to Claude</button><button class="btn ghost" id="copy" type="button">📋 Copy</button><span class="status" id="status">Saved in this browser as you type.</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Gary Stevenson's figures come from the public @garyseconomics channel. This page studies his delivery for learning purposes and isn't affiliated with or endorsed by Gary Stevenson or Gary's Economics.</div></footer>
+
+<script>
+const {el, store, bound, send, copy} = Kit;
+const st = store("cmd-pillar-v1");
+st.data.done = st.data.done || {};
+const TODO = [
+ {id:"lock", t:"🎯 Lock the core message and the three pillars", h:"Finish the defining lines on My message. Every piece below depends on these not changing."},
+ {id:"map", t:"🗂️ Assign each video idea to one pillar", h:"Use the mapping above as a start. Aim for at least three long pieces per pillar."},
+ {id:"first", t:"🎬 Record the first pillar piece", h:"Pick the 🔥 idea with the strongest personal story. 8 to 15 minutes, built on the 12 beats."},
+ {id:"cut", t:"✂️ Cut 5 to 10 micro pieces from it", h:"Shorts on the 60-second template, a quote card per beat, one LinkedIn post per argument. Each ends on “Build it. Fix it. Adapt.”"},
+ {id:"cadence", t:"📅 Set a cadence", h:"For example, one long piece every two weeks and one micro piece every day. Gary's strength is consistency over years."},
+ {id:"link", t:"🔗 Link everything back", h:"Every Short and post points to its long video; every long video points to the core message and the pillars."},
+ {id:"listen", t:"👂 Turn comments into the next piece", h:"Log questions and pushback on the Comebacks page. The most-asked question becomes the next pillar video."},
+ {id:"measure", t:"📊 Measure rally, not just views", h:"Track subscribers per video, shares and people using the slogan, the way the Why Gary page measures Gary."},
+];
+const L=document.getElementById("todo-list");
+function renderTodo(){ L.replaceChildren(...TODO.map(x=>{ const cb=el("input",{type:"checkbox",id:"t-"+x.id,"aria-label":x.t}); cb.checked=!!st.data.done[x.id]; cb.onchange=()=>{ st.data.done[x.id]=cb.checked; st.save(); renderTodo(); }; return el("li",{class:st.data.done[x.id]?"done":""}, cb, el("label",{for:"t-"+x.id}, el("b",{},x.t), el("small",{},x.h))); })); }
+renderTodo();
+const QS = [
+ {id:"pillars", q:"🏛️ My three pillars", hint:"Name them and say in one line what each one covers."},
+ {id:"first", q:"🎬 My first pillar piece", hint:"Which video idea, which pillar, and the story it opens with."},
+ {id:"micro", q:"✂️ The micro pieces I'll cut from it", hint:"List 5 to 10: Shorts, posts, quote cards."},
+ {id:"cadence", q:"📅 My cadence and channels", hint:"How often, and where: YouTube, LinkedIn, TikTok, a newsletter?"},
+];
+const Q=document.getElementById("qs");
+QS.forEach(x=>Q.append(el("div",{class:"q"}, el("label",{for:"q-"+x.id},x.q), el("p",{class:"hint"},x.hint), bound(st,x.id,"textarea",{id:"q-"+x.id,maxlength:"2000",placeholder:"✍️ My plan…"}))));
+const S=document.getElementById("status");
+const collect=()=>({answers:Object.fromEntries(QS.map(x=>[x.id,(st.data[x.id]||"").trim()])), done:TODO.filter(x=>st.data.done[x.id]).map(x=>x.id)});
+document.getElementById("send").onclick=()=>{ const p=collect(); if(!Object.values(p.answers).some(Boolean)&&!p.done.length){ S.textContent="✋ Write or tick something first."; S.className="status err"; return; } send("pillar",p,S); };
+document.getElementById("copy").onclick=()=>copy("# My pillar plan\n\n"+QS.map(x=>"## "+x.q+"\n"+(st.data[x.id]||"(not answered)")).join("\n\n")+"\n\n## ✅ Done\n"+TODO.map(x=>(st.data.done[x.id]?"[x] ":"[ ] ")+x.t).join("\n"),S);
+</script>
+</body>
+</html>

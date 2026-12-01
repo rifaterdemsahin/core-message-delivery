@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Message Delivery — The Gary Stevenson Pattern for Delivery Pilots</title>
+<meta name="description" content="A delivery template from Gary Stevenson's 16 most-viewed videos, mapped onto one message: rapid AI is raising skill expectations, so we need Delivery Pilots with courage.">
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212a; --ink:#e9ecf1; --muted:#9aa3b2;
+    --line:#2a2f3a; --accent:#f5b83d; --accent2:#5cc8a8; --red:#ef6f6c;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#faf8f4; --panel:#fff; --panel2:#f3f0ea; --ink:#1b1d22; --muted:#5d6472; --line:#e3ded4; --accent:#b7790c; --accent2:#1f8a6c; --red:#c2413e; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .eyebrow{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.02em;max-width:900px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:19px;color:var(--muted);max-width:780px;margin:0}
+  .core{margin:32px 0 0;padding:22px 26px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;font-size:20px;max-width:900px}
+  .core b{color:var(--accent)}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:30px;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 28px;max-width:820px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:36px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .stat .n{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat .l{color:var(--muted);font-size:13px}
+  .beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;counter-reset:b}
+  .beat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:relative}
+  .beat::before{counter-increment:b;content:counter(b,decimal-leading-zero);font:700 12px ui-monospace,Menlo,monospace;color:var(--accent)}
+  .beat h3{margin:6px 0 6px;font-size:17px}
+  .beat p{margin:0;color:var(--muted);font-size:14.5px}
+  .beat .t{display:inline-block;margin-top:10px;font:12px ui-monospace,Menlo,monospace;color:var(--accent2)}
+  .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;min-width:900px;font-size:14.5px}
+  th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+  thead th{background:var(--panel2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);position:sticky;top:0}
+  tbody tr:nth-child(odd) td{background:var(--panel)}
+  td.k{font-weight:700;white-space:nowrap}
+  td q{color:var(--muted);font-style:italic}
+  td .say{display:block;margin-top:6px;padding:8px 10px;border-radius:6px;background:color-mix(in srgb,var(--accent) 12%,transparent);font-style:normal}
+  .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .script{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px 32px;font-size:17px;max-width:900px}
+  .script p{margin:0 0 14px}
+  .script .cue{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);display:block;margin-bottom:2px}
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:30px}
+  .pillar{border:1px solid var(--line);border-top:4px solid var(--accent2);border-radius:10px;padding:18px 20px;background:var(--panel)}
+  .pillar h3{margin:0 0 6px}
+  .pillar p{margin:0;color:var(--muted);font-size:14.5px}
+  .bars{display:grid;gap:8px;max-width:760px}
+  .bar{display:grid;grid-template-columns:170px 1fr 48px;align-items:center;gap:12px;font-size:14px}
+  .bar span.track{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden}
+  .bar span.fill{display:block;height:100%;background:var(--accent);border-radius:6px}
+  .bar .c{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  a{color:var(--accent)}
+  footer{padding:40px 0 64px;color:var(--muted);font-size:14px}
+  .note{color:var(--muted);font-size:13.5px;margin-top:14px}
+</style>
+<link rel="stylesheet" href="/site.css">
+<script src="/menu.js" defer></script>
+<script src="/embed.js" defer></script>
+<script src="/comments.js" defer></script>
+</head>
+<body>
+<nav id="site-menu"></nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Core Message Delivery · Study of 16 videos · 94k words</div>
+    <h1>Deliver your message the way <em>Gary Stevenson</em> delivers his.</h1>
+    <p class="lede">I transcribed the 16 most-viewed videos on the Gary's Economics channel, worked out the delivery pattern they share, and mapped each beat onto one message of yours:</p>
+    <div class="core">🚀 Rapid AI is <b>raising skill expectations</b>. The work now needs <b>Pilots with courage</b> ✈️: Delivery Pilots who <b>build with AI</b>, <b>fix AI</b>, and <b>adapt</b> to the new ways of working.</div>
+    <div class="stats">
+      <div class="stat"><div class="n">16</div><div class="l">🎥 videos transcribed</div></div>
+      <div class="stat"><div class="n">21.4M</div><div class="l">👀 combined views</div></div>
+      <div class="stat"><div class="n">~9 hrs</div><div class="l">⏱️ of talk analysed</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">🎯 message, repeated in every video</div></div>
+    </div>
+  </div>
+</header>
+
+
+
+<main>
+
+<section id="core"><div class="wrap">
+  <h2>🎯 Objective and key result</h2>
+  <p class="sub">What this project is for, and the same message at three levels of simplicity. Use the simple versions with an audience; keep the full one as the reference.</p>
+  <div class="tbl" style="margin-bottom:40px"><table style="min-width:640px">
+    <thead><tr><th style="width:190px">Level</th><th>Message</th><th style="width:220px">Use it for</th></tr></thead>
+    <tbody>
+      <tr><td class="k">🎯 Objective</td><td>Create a core message, learning from how Gary Stevenson delivers his.</td><td>Why this site exists</td></tr>
+      <tr><td class="k">🔑 Key result (full)</td><td>🚀 Rapid AI is raising skill expectations. The work now needs Pilots with courage ✈️: Delivery Pilots who build with AI, fix AI, and adapt to the new ways of working.</td><td>Talks, decks, the about page</td></tr>
+      <tr><td class="k">🗣️ Simple</td><td><b>AI has raised the bar at work. Be the pilot: use it, fix it, keep learning.</b></td><td>Video intros, LinkedIn, the pub</td></tr>
+      <tr><td class="k">⚡ Shortest</td><td><b>AI raised the bar. Be the pilot.</b></td><td>Thumbnails, titles, the sign-off</td></tr>
+      <tr><td class="k">📣 Slogan</td><td><b>Build it. Fix it. Adapt.</b></td><td>Every ending, like “Tax wealth, not work”</td></tr>
+    </tbody>
+  </table></div>
+  <h2>🎯 The core message, drawn</h2>
+  <p class="sub" style="margin-bottom:8px">✈️ Every page has a Gary side and a <b>Mine</b> side. <a href="/mine.html">My message</a> gathers everything you write into one document. <a href="/ideas.html">💡 Video ideas</a> has 16 counter-videos on R.A.I.S.E.: Rapid AI Increases Skills Expectations.</p>
+  <p class="sub">Three pictures explain the message: what's changing, why it raises the bar, and how a Pilot responds.</p>
+  <figure class="diagram"><h3>🎯 The core message in one picture</h3><svg viewBox="0 0 1100 300" role="img" aria-label="Flow: Rapid AI raises the bar, Pilots with courage respond by building with AI, fixing AI and adapting, leading to real outcomes"><marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mark-m"/></marker><marker id="mAy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mark-y"/></marker><rect x="20" y="110" width="170" height="80" rx="10" class="d-box"/><text x="105.0" y="146.0" text-anchor="middle" class="d-t">🚀 Rapid AI</text><text x="105.0" y="166.0" text-anchor="middle" class="d-s">faster every month</text><path d="M190,150 L228,150" class="d-line" marker-end="url(#mA)"/><rect x="230" y="110" width="200" height="80" rx="10" class="d-acc"/><text x="330.0" y="146.0" text-anchor="middle" class="d-t">📈 The bar rises</text><text x="330.0" y="166.0" text-anchor="middle" class="d-s">skill expectations ×10</text><path d="M430,150 L468,150" class="d-line" marker-end="url(#mA)"/><rect x="470" y="110" width="200" height="80" rx="10" class="d-you"/><text x="570.0" y="146.0" text-anchor="middle" class="d-t">✈️ Pilots with courage</text><text x="570.0" y="166.0" text-anchor="middle" class="d-s">own the outcome</text><path d="M670,150 C695,150 695,58 718,58" class="d-line-you" marker-end="url(#mAy)"/><rect x="720" y="30" width="200" height="56" rx="10" class="d-box"/><text x="820.0" y="54.0" text-anchor="middle" class="d-t">🛠️ Build with AI</text><text x="820.0" y="74.0" text-anchor="middle" class="d-s">ship more, keep the bar</text><path d="M920,58 C945,58 945,150 958,150" class="d-line" marker-end="url(#mA)"/><path d="M670,150 C695,150 695,150 718,150" class="d-line-you" marker-end="url(#mAy)"/><rect x="720" y="122" width="200" height="56" rx="10" class="d-box"/><text x="820.0" y="146.0" text-anchor="middle" class="d-t">🔧 Fix AI</text><text x="820.0" y="166.0" text-anchor="middle" class="d-s">catch the confident mistake</text><path d="M920,150 C945,150 945,150 958,150" class="d-line" marker-end="url(#mA)"/><path d="M670,150 C695,150 695,242 718,242" class="d-line-you" marker-end="url(#mAy)"/><rect x="720" y="214" width="200" height="56" rx="10" class="d-box"/><text x="820.0" y="238.0" text-anchor="middle" class="d-t">🔁 Adapt</text><text x="820.0" y="258.0" text-anchor="middle" class="d-s">rewrite how we work</text><path d="M920,242 C945,242 945,150 958,150" class="d-line" marker-end="url(#mA)"/><rect x="960" y="110" width="125" height="80" rx="10" class="d-acc"/><text x="1022.5" y="146.0" text-anchor="middle" class="d-t">✅ Outcomes</text><text x="1022.5" y="166.0" text-anchor="middle" class="d-s">real users</text></svg><figcaption>Rapid AI doesn't remove the work, it raises the bar. Pilots with courage clear it in three ways, and the result is real outcomes rather than more AI output.</figcaption></figure>
+  <figure class="diagram"><h3>📈 Why the bar rises: expectations compound</h3><svg viewBox="0 0 1100 280" role="img" aria-label="Bar chart: time per task falls from 5 days to 1 hour, features expected per sprint rise from 1 to 10, AI changes to check rise from 1 to 10"><rect x="300" y="8" width="14" height="14" rx="3" class="d-fill-mut"/><text x="320" y="20" class="d-s">Before AI</text><rect x="410" y="8" width="14" height="14" rx="3" class="d-fill-acc"/><text x="430" y="20" class="d-s">With AI</text><text x="20" y="66" class="d-t">⏱️ Time per task</text><rect x="300" y="40" width="600" height="20" rx="4" class="d-fill-mut"/><text x="908" y="55" class="d-s">5 days</text><rect x="300" y="66" width="15" height="20" rx="4" class="d-fill-acc"/><text x="323" y="81" class="d-s">1 hour</text><text x="20" y="144" class="d-t">📦 Features expected per sprint</text><rect x="300" y="118" width="60" height="20" rx="4" class="d-fill-mut"/><text x="368" y="133" class="d-s">1</text><rect x="300" y="144" width="600" height="20" rx="4" class="d-fill-acc"/><text x="908" y="159" class="d-s">10</text><text x="20" y="222" class="d-t">🔍 AI changes someone must check</text><rect x="300" y="196" width="60" height="20" rx="4" class="d-fill-mut"/><text x="368" y="211" class="d-s">1</text><rect x="300" y="222" width="600" height="20" rx="4" class="d-fill-acc"/><text x="908" y="237" class="d-s">10</text></svg><figcaption>Illustrative numbers from the script. When a task drops from 5 days to 1 hour, nobody goes home early: the backlog expands to 10× the features, and 10× the changes need a human who can judge them.</figcaption></figure>
+</div></section>
+
+<section id="template"><div class="wrap">
+  <h2>🧭 How he delivers the core message: 12 beats</h2>
+  <p class="sub">Each video picks a different topic (Elon Musk, housing, compound interest, tariffs, AI) and walks it back to the same message: <i>inequality is squeezing ordinary people; tax wealth, not work; we only win together</i>. The topic is the way in. The message stays fixed.</p>
+  <figure class="diagram"><h3>🚪 Many doors, one room</h3><svg viewBox="0 0 1100 470" role="img" aria-label="Two funnels: Gary's six topics converge on inequality and 'tax wealth, not work'; your six AI topics converge on 'AI raises the bar' and 'Build it. Fix it. Adapt.'"><marker id="mC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mark-m"/></marker><marker id="mCa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mark-a"/></marker><text x="20" y="14" class="d-k">GARY: MANY TOPICS, ONE MESSAGE</text><rect x="20" y="28" width="220" height="28" rx="14" class="d-box"/><text x="130" y="47" text-anchor="middle" class="d-s" style="fill:var(--ink)">🚀 Elon Musk</text><path d="M240,42 C310,42 310,128 378,128" class="d-line" marker-end="url(#mC)"/><rect x="20" y="62" width="220" height="28" rx="14" class="d-box"/><text x="130" y="81" text-anchor="middle" class="d-s" style="fill:var(--ink)">🏠 Housing crisis</text><path d="M240,76 C310,76 310,128 378,128" class="d-line" marker-end="url(#mC)"/><rect x="20" y="96" width="220" height="28" rx="14" class="d-box"/><text x="130" y="115" text-anchor="middle" class="d-s" style="fill:var(--ink)">💷 Compound interest</text><path d="M240,110 C310,110 310,128 378,128" class="d-line" marker-end="url(#mC)"/><rect x="20" y="130" width="220" height="28" rx="14" class="d-box"/><text x="130" y="149" text-anchor="middle" class="d-s" style="fill:var(--ink)">📉 Trump tariffs</text><path d="M240,144 C310,144 310,128 378,128" class="d-line" marker-end="url(#mC)"/><rect x="20" y="164" width="220" height="28" rx="14" class="d-box"/><text x="130" y="183" text-anchor="middle" class="d-s" style="fill:var(--ink)">🛢️ Iran oil shock</text><path d="M240,178 C310,178 310,128 378,128" class="d-line" marker-end="url(#mC)"/><rect x="20" y="198" width="220" height="28" rx="14" class="d-box"/><text x="130" y="217" text-anchor="middle" class="d-s" style="fill:var(--ink)">🤖 AI and wages</text><path d="M240,212 C310,212 310,128 378,128" class="d-line" marker-end="url(#mC)"/><rect x="380" y="88" width="320" height="80" rx="10" class="d-gary"/><text x="540.0" y="124.0" text-anchor="middle" class="d-t">📉 Inequality is squeezing you</text><text x="540.0" y="144.0" text-anchor="middle" class="d-s">the rich outbid you for what you need</text><path d="M700,128 L758,128" class="d-line-acc" marker-end="url(#mCa)"/><rect x="760" y="88" width="320" height="80" rx="10" class="d-acc"/><text x="920.0" y="124.0" text-anchor="middle" class="d-t">📣 Tax wealth, not work</text><text x="920.0" y="144.0" text-anchor="middle" class="d-s">✊ we only win together</text><text x="20" y="254" class="d-k">YOU: SAME SHAPE</text><rect x="20" y="268" width="220" height="28" rx="14" class="d-box"/><text x="130" y="287" text-anchor="middle" class="d-s" style="fill:var(--ink)">🧠 A new model launch</text><path d="M240,282 C310,282 310,368 378,368" class="d-line" marker-end="url(#mC)"/><rect x="20" y="302" width="220" height="28" rx="14" class="d-box"/><text x="130" y="321" text-anchor="middle" class="d-s" style="fill:var(--ink)">✂️ Layoff headlines</text><path d="M240,316 C310,316 310,368 378,368" class="d-line" marker-end="url(#mC)"/><rect x="20" y="336" width="220" height="28" rx="14" class="d-box"/><text x="130" y="355" text-anchor="middle" class="d-s" style="fill:var(--ink)">💥 An outage caused by AI code</text><path d="M240,350 C310,350 310,368 378,368" class="d-line" marker-end="url(#mC)"/><rect x="20" y="370" width="220" height="28" rx="14" class="d-box"/><text x="130" y="389" text-anchor="middle" class="d-s" style="fill:var(--ink)">🧑‍💻 Copilot in your team</text><path d="M240,384 C310,384 310,368 378,368" class="d-line" marker-end="url(#mC)"/><rect x="20" y="404" width="220" height="28" rx="14" class="d-box"/><text x="130" y="423" text-anchor="middle" class="d-s" style="fill:var(--ink)">🤖 Agents doing tickets</text><path d="M240,418 C310,418 310,368 378,368" class="d-line" marker-end="url(#mC)"/><rect x="20" y="438" width="220" height="28" rx="14" class="d-box"/><text x="130" y="457" text-anchor="middle" class="d-s" style="fill:var(--ink)">🎓 Hiring trends</text><path d="M240,452 C310,452 310,368 378,368" class="d-line" marker-end="url(#mC)"/><rect x="380" y="328" width="320" height="80" rx="10" class="d-you"/><text x="540.0" y="364.0" text-anchor="middle" class="d-t">📈 AI raises the bar</text><text x="540.0" y="384.0" text-anchor="middle" class="d-s">skill expectations ×10</text><path d="M700,368 L758,368" class="d-line-acc" marker-end="url(#mCa)"/><rect x="760" y="328" width="320" height="80" rx="10" class="d-acc"/><text x="920.0" y="364.0" text-anchor="middle" class="d-t">✈️ Build it. Fix it. Adapt.</text><text x="920.0" y="384.0" text-anchor="middle" class="d-s">✊ Pilots fly together</text></svg><figcaption>Every Gary video starts from a different news topic and ends on the same message and slogan. You do the same with the AI news cycle: any headline leads back to 'AI raises the bar'.</figcaption></figure>
+  <figure class="diagram"><h3>🎢 The emotional arc of a Gary video</h3><svg viewBox="0 0 1100 300" role="img" aria-label="Line chart of intensity across 12 beats: low in the hook, rising through explanation, peaking at rhythm, dipping at release, peaking again at stakes and slogan"><rect x="20" y="20" width="258" height="225" rx="8" class="d-box" style="opacity:.55"/><text x="149.0" y="38" text-anchor="middle" class="d-k">HOOK</text><rect x="287" y="20" width="347" height="225" rx="8" class="d-box" style="opacity:.55"/><text x="460.5" y="38" text-anchor="middle" class="d-k">EXPLAIN</text><rect x="643" y="20" width="258" height="225" rx="8" class="d-box" style="opacity:.55"/><text x="772.0" y="38" text-anchor="middle" class="d-k">FEEL</text><rect x="910" y="20" width="169" height="225" rx="8" class="d-box" style="opacity:.55"/><text x="994.5" y="38" text-anchor="middle" class="d-k">CALL</text><line x1="20" y1="245" x2="1080" y2="245" class="d-line"/><polyline points="60,183 149,174 238,164 327,136 416,145 505,126 594,116 683,78 772,136 861,69 950,98 1039,50" class="d-line-acc" style="stroke-width:3;stroke-linejoin:round"/><circle cx="60" cy="183" r="6" class="d-fill-acc"/><text x="60" y="268" text-anchor="middle" class="d-t">🚪</text><text x="60" y="288" text-anchor="middle" class="d-s">Door</text><circle cx="149" cy="174" r="6" class="d-fill-acc"/><text x="149" y="268" text-anchor="middle" class="d-t">🙋</text><text x="149" y="288" text-anchor="middle" class="d-s">Ask</text><circle cx="238" cy="164" r="6" class="d-fill-acc"/><text x="238" y="268" text-anchor="middle" class="d-t">🏅</text><text x="238" y="288" text-anchor="middle" class="d-s">Cred</text><circle cx="327" cy="136" r="6" class="d-fill-acc"/><text x="327" y="268" text-anchor="middle" class="d-t">🔄</text><text x="327" y="288" text-anchor="middle" class="d-s">Flip</text><circle cx="416" cy="145" r="6" class="d-fill-acc"/><text x="416" y="268" text-anchor="middle" class="d-t">🧮</text><text x="416" y="288" text-anchor="middle" class="d-s">Maths</text><circle cx="505" cy="126" r="6" class="d-fill-acc"/><text x="505" y="268" text-anchor="middle" class="d-t">🍺</text><text x="505" y="288" text-anchor="middle" class="d-s">Story</text><circle cx="594" cy="116" r="6" class="d-fill-acc"/><text x="594" y="268" text-anchor="middle" class="d-t">🔍</text><text x="594" y="288" text-anchor="middle" class="d-s">Reframe</text><circle cx="683" cy="78" r="6" class="d-fill-acc"/><text x="683" y="268" text-anchor="middle" class="d-t">🥁</text><text x="683" y="288" text-anchor="middle" class="d-s">Rhythm</text><circle cx="772" cy="136" r="6" class="d-fill-acc"/><text x="772" y="268" text-anchor="middle" class="d-t">🤝</text><text x="772" y="288" text-anchor="middle" class="d-s">Release</text><circle cx="861" cy="69" r="6" class="d-fill-acc"/><text x="861" y="268" text-anchor="middle" class="d-t">👨‍👩‍👧</text><text x="861" y="288" text-anchor="middle" class="d-s">Stakes</text><circle cx="950" cy="98" r="6" class="d-fill-acc"/><text x="950" y="268" text-anchor="middle" class="d-t">🎯</text><text x="950" y="288" text-anchor="middle" class="d-s">Conclude</text><circle cx="1039" cy="50" r="6" class="d-fill-acc"/><text x="1039" y="268" text-anchor="middle" class="d-t">📣</text><text x="1039" y="288" text-anchor="middle" class="d-s">Slogan</text><text x="24" y="60" class="d-s">intensity</text></svg><figcaption>He starts calm, explains slowly with numbers and a story, builds with repetition, lets the tension drop with 'it's not your fault', then peaks on the stakes and the slogan. The curve is my reading of the transcripts, not a measurement.</figcaption></figure>
+  <h3 style="margin:30px 0 14px">🧩 The 12 beats in detail · <a href="/beats.html">build your own version on the Beats page →</a></h3>
+  <div class="beats">
+    <div class="beat"><h3>🚪 Same door every time</h3><p>“Okay. Welcome back to Gary's Economics. Today we are going to explain…” He states the question in the first ten seconds, with no intro reel and no tease.</p><span class="t">0:00–0:15</span></div>
+    <div class="beat"><h3>🙋 The question you keep asking me</h3><p>He frames the topic as the audience's own question: “the question I get asked most”, “on tour, every single city, I got asked…”. It's their curiosity, not his agenda.</p><span class="t">0:15–1:00</span></div>
+    <div class="beat"><h3>🏅 Earned credibility, said once</h3><p>“In 2011 I was Citibank's top trader in the world.” One hard fact, said plainly, then he moves on. He also admits where he was unsure (“initially it seemed obvious… the more I read, the less obvious”).</p><span class="t">early</span></div>
+    <div class="beat"><h3>🔄 Name the popular belief, then flip it</h3><p>“Einstein called compound interest the most powerful force… He probably didn't really say that.” He states what everyone thinks first, so the reversal has something to push against.</p><span class="t">1–3 min</span></div>
+    <div class="beat"><h3>🧮 Kitchen-table numbers</h3><p>“You start with £1,000 at 10%… £1,100… £1,210.” Small round numbers on a whiteboard. Four groups in society, drawn as boxes. No jargon goes unexplained.</p><span class="t">mechanism</span></div>
+    <div class="beat"><h3>🍺 A human story with a place in it</h3><p>Outside a pub at a 50th birthday. Cooking dinner with a Japanese friend. Meetings with Citibank bosses. The story carries the abstract point.</p><span class="t">middle</span></div>
+    <div class="beat"><h3>🔍 The reframe: real things, not abstractions</h3><p>“Forget about money. The economy is real resources, real people doing real work.” He pulls attention off the distraction and onto the thing that actually matters.</p><span class="t">pivot</span></div>
+    <div class="beat"><h3>🥁 Rhythm through repetition</h3><p>“The rich get richer and richer and richer and richer… you get poorer and poorer.” “The same reason you're losing your housing… your healthcare… your education.” Repeating builds the emotion.</p><span class="t">build</span></div>
+    <div class="beat"><h3>🤝 It's not your fault</h3><p>“That's not failing on you as an individual, that is the result of a rotten system.” He takes shame off the listener so they can act.</p><span class="t">release</span></div>
+    <div class="beat"><h3>👨‍👩‍👧 Stakes for your family</h3><p>“Your kids and your grandkids.” “Your grandad fought, your great-grandad fought… now it's our turn.” He makes it personal and generational.</p><span class="t">stakes</span></div>
+    <div class="beat"><h3>🎯 “So to conclude…” answer the opening question</h3><p>He closes the loop explicitly: “So in answer to our opening question, why is housing expensive? Because the rich are buying it all.” One sentence.</p><span class="t">close</span></div>
+    <div class="beat"><h3>📣 Slogan, collective action, sign-off</h3><p>“Tax wealth, not work. We can only change the rules together. Send this to your friends, send it to your mum. Good luck.” The same words every week.</p><span class="t">final 20s</span></div>
+  </div>
+  <p class="note">Production style: no script (“if you really understand a thing, you don't need a script”), one person to camera, a whiteboard, a casual room, honest asides about being tired or wrong.</p>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <h2>⚖️ Gary's style vs. what you can do</h2>
+  <p class="sub">💬 Want to argue with any of this? <a href="arguments.html">Open the arguments page</a> to comment and send feedback.</p>
+  <p class="sub">The left columns show his technique and the evidence for it. The right column applies it to the Delivery Pilot message, with a line you could say on camera or on stage. Swap anything in [brackets] for your own facts.</p>
+  <div class="pillars">
+    <div class="pillar"><h3>🛠️ Build with AI</h3><p>Use AI as a co-pilot to ship more, faster, without lowering the bar.</p></div>
+    <div class="pillar"><h3>🔧 Fix AI</h3><p>Have the courage to own what AI gets wrong: review it, debug it, roll it back.</p></div>
+    <div class="pillar"><h3>🔁 Adapt</h3><p>Re-learn how teams plan, estimate and deliver now that a week of work fits in an hour.</p></div>
+  </div>
+  <figure class="diagram"><h3>🔄 The Pilot loop: Build → Fix → Adapt</h3><svg viewBox="0 0 1100 370" role="img" aria-label="Cycle diagram: Build with AI leads to Fix AI, which leads to Adapt, which leads back to Build, around a central AI engine with the pilot on the controls"><marker id="mE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mark-y"/></marker><circle cx="550" cy="180" r="78" class="d-acc"/><text x="550" y="172" text-anchor="middle" class="d-big">🤖 AI</text><text x="550" y="196" text-anchor="middle" class="d-s">✈️ Pilot on the controls</text><rect x="440" y="20" width="220" height="62" rx="10" class="d-you"/><text x="550.0" y="47.0" text-anchor="middle" class="d-t">🛠️ Build with AI</text><text x="550.0" y="67.0" text-anchor="middle" class="d-s">ship 10× faster</text><rect x="800" y="250" width="240" height="62" rx="10" class="d-you"/><text x="920.0" y="277.0" text-anchor="middle" class="d-t">🔧 Fix AI</text><text x="920.0" y="297.0" text-anchor="middle" class="d-s">review · debug · roll back</text><rect x="60" y="250" width="240" height="62" rx="10" class="d-you"/><text x="180.0" y="277.0" text-anchor="middle" class="d-t">🔁 Adapt</text><text x="180.0" y="297.0" text-anchor="middle" class="d-s">new ways of working</text><path d="M662,52 C800,60 900,140 915,246" class="d-line-you" marker-end="url(#mE)"/><text x="850" y="160" text-anchor="end" class="d-s">10× output means 10× to check</text><path d="M798,290 C650,340 450,340 302,290" class="d-line-you" marker-end="url(#mE)"/><text x="550" y="355" text-anchor="middle" class="d-s">every failure changes the process</text><path d="M180,248 C190,140 300,60 438,52" class="d-line-you" marker-end="url(#mE)"/><text x="245" y="160" class="d-s">a better process builds better</text></svg><figcaption>The three pillars form a loop, not a checklist. AI is the engine in the middle; the pilot's job is to keep a hand on the controls the whole way round.</figcaption></figure>
+  <div style="height:22px"></div>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Delivery element</th><th>Gary Stevenson's design style</th><th>Evidence from the transcripts</th><th>Your delivery: Delivery Pilots</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="k">🚪 Opening</td><td>Fixed ritual opener. State the question immediately.</td><td><q>Welcome back to Gary's Economics. Today we are going to explain compound interest.</q></td><td>Use one opener on every piece of content.<span class="say">🗣️ “Welcome back to Delivery Pilot. Today we're going to explain why AI just raised the bar on your job.”</span></td></tr>
+      <tr><td>2</td><td class="k">🎯 One core message</td><td>Every topic is a doorway to the same message: inequality, tax wealth, act together.</td><td>“the rich” ×197, “living standards” ×80, “ordinary people” ×58 across 16 videos.</td><td>Every topic (Copilot, agents, a failed release, a hiring trend) leads back to one line.<span class="say">🗣️ “AI raises the bar. Pilots with courage clear it.”</span></td></tr>
+      <tr><td>3</td><td class="k">🙋 Audience's question</td><td>Frames the topic as what people keep asking him.</td><td><q>This is the question by a million miles which I get asked most on the channel.</q></td><td>Start from what teams ask you.<span class="say">🗣️ “Every team I work with asks the same thing: is AI going to take my job?”</span></td></tr>
+      <tr><td>4</td><td class="k">🏅 Credibility</td><td>One hard, specific credential, said once without bragging.</td><td><q>In 2011 I was Citibank's top trader in the world.</q></td><td>One concrete proof point.<span class="say">🗣️ “I've spent [N] years delivering [programmes] at [organisations], and in the last [12 months] my team shipped [X] with AI in the loop.”</span></td></tr>
+      <tr><td>5</td><td class="k">🔄 Flip the popular belief</td><td>States the common view, then shows why it's wrong.</td><td><q>Einstein is said to have called compound interest the most powerful force in the universe. He probably didn't really say that.</q></td><td>Flip “AI makes work easier.”<span class="say">🗣️ “Everyone says AI makes your job easier. It doesn't. It makes your job <i>bigger</i>.”</span></td></tr>
+      <tr><td>6</td><td class="k">🧮 Simple maths</td><td>Small round numbers on a whiteboard, step by step.</td><td><q>You start with £1,000… £1,100… £1,210 and this process increases each time.</q></td><td>Draw how expectations compound.<span class="say">🗣️ “A task took 5 days. With AI it takes 1 hour. So the expectation goes from 1 feature a sprint to 10. Ten times the output means ten times the things that can break.”</span></td></tr>
+      <tr><td>7</td><td class="k">🖊️ Diagram</td><td>Draws society as 4 boxes and shows the flows between them.</td><td><q>We've got these four groups in society… I'm going to draw here.</q></td><td>Draw 3 boxes: <b>Build → Fix → Adapt</b>, with AI as the engine in the middle and the Pilot's hands on the controls.</td></tr>
+      <tr><td>8</td><td class="k">🍺 Personal story</td><td>Real, specific, located scenes: a pub, a birthday, a Citibank meeting room.</td><td><q>I went to a friend of mine's 50th birthday party and his nephew… outside this pub…</q></td><td>Tell one true scene where courage mattered.<span class="say">🗣️ “[Day/place]. An AI-written change passed every test and broke [system]. Nobody wanted to say ‘the AI did it.’ One engineer stood up and said ‘I shipped it, I'll fix it.’ That's a Pilot.”</span></td></tr>
+      <tr><td>9</td><td class="k">🔍 Reframe</td><td>“Forget about money. Look at real resources.”</td><td><q>The economy is about real things, real resources, real people doing real work.</q></td><td>“Forget about the tools.”<span class="say">🗣️ “Forget the model names. What matters is real outcomes: real users, real systems, real people who are accountable when it goes wrong.”</span></td></tr>
+      <tr><td>10</td><td class="k">🥁 Repetition and rhythm</td><td>Triples and quadruples to build emotion.</td><td><q>The rich get richer and richer and richer and richer…</q></td><td>Same cadence.<span class="say">🗣️ “AI gets faster and faster and faster, and the bar goes higher and higher and higher. The tools won't slow down. You have to speed up.”</span></td></tr>
+      <tr><td>11</td><td class="k">🤝 Remove blame</td><td>“It's not your fault, it's the system.”</td><td><q>That's not failing on you as an individual, that is the result of a rotten system.</q></td><td>Take the shame out of feeling behind.<span class="say">🗣️ “If you feel behind, you haven't failed. The expectations moved overnight, for everyone. Feeling behind is the starting line.”</span></td></tr>
+      <tr><td>12</td><td class="k">👨‍👩‍👧 Stakes</td><td>Your kids, your grandkids, your community.</td><td><q>Not just your kids and your grandkids, but your whole community will not own assets.</q></td><td>Your career and your team, three years out.<span class="say">🗣️ “In three years there'll be two kinds of delivery people: the ones who fly with AI, and the ones being flown by it.”</span></td></tr>
+      <tr><td>13</td><td class="k">🦁 History and courage</td><td>Previous generations fought, so now it's our turn.</td><td><q>Your grandad fought and your great-grandad fought… So now it's our turn.</q></td><td>Past tech shifts needed people with nerve.<span class="say">🗣️ “When we moved to cloud, to agile, to DevOps, somebody had to go first and take the risk. This time it's us.”</span></td></tr>
+      <tr><td>14</td><td class="k">🫣 Honesty and vulnerability</td><td>Admits doubt, tiredness, even “have I been wrong?”</td><td><q>Initially it seemed so obvious to me… the more I read, the more I realised it's not so obvious.</q></td><td>Admit where AI fooled you.<span class="say">🗣️ “I trusted an AI answer last month that was confidently wrong. Here's what I check now.”</span></td></tr>
+      <tr><td>15</td><td class="k">🎯 “So to conclude”</td><td>Answers the opening question in one sentence.</td><td><q>So in answer to our opening question, why is housing expensive, it's because the rich are buying it all.</q></td><td>Close the loop.<span class="say">🗣️ “So, is AI going to take your job? No. It's going to raise it. The question is whether you've got the courage to climb.”</span></td></tr>
+      <tr><td>16</td><td class="k">✊ Collective action</td><td>“We can only change the rules together.”</td><td><q>If you hate each other, they'll win. If you work together, you can win.</q></td><td>Pilots train and fly together.<span class="say">🗣️ “No Pilot learns alone. Build together, fix together, adapt together.”</span></td></tr>
+      <tr><td>17</td><td class="k">📣 Slogan</td><td>Short, repeatable, the same every week.</td><td><q>Tax wealth, not work.</q></td><td>Three verbs.<span class="say">🗣️ “Build it. Fix it. Adapt.”</span></td></tr>
+      <tr><td>18</td><td class="k">📨 Sign-off and share</td><td>Ritual close that asks people to spread it.</td><td><q>Send this to your friends, send it to your mum. Good luck.</q></td><td>Ritual close aimed at the person who should hear it.<span class="say">🗣️ “Send this to your team lead. Send it to the engineer who's scared of AI. Good luck, Pilots.”</span></td></tr>
+      <tr><td>19</td><td class="k">🎥 Production</td><td>No script, one camera, whiteboard, casual room, 15–55 min.</td><td><q>I do these videos with no scripts… if you really understand a thing, you don't need a script.</q></td><td>Know the 12 beats by heart, not the words. One marker, three boxes. A 15-minute flagship and a 60-second cut of beats 5, 10 and 17.</td></tr>
+      <tr><td>20</td><td class="k">📰 Topic selection</td><td>Rides the news (Musk, tariffs, Iran) but always lands on the message.</td><td>Top videos: Musk (2.5M), How to get rich (2.2M), Iran shock (2.1M).</td><td>Ride the AI news cycle (a new model launch, layoffs, an outage caused by AI code) and land each one on Build / Fix / Adapt.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="script"><div class="wrap">
+  <h2>🎬 Sample script: all 12 beats, about 3 minutes</h2>
+  <p class="sub">A first draft in his structure, with the beat cue above each paragraph. Say it out loud, then replace the brackets with your real facts and your real story.</p>
+  <div class="script">
+    <p><span class="cue">01 · Door</span>Okay. Welcome back to Delivery Pilot. Today we're going to explain why AI hasn't made your job easier. It's made it bigger.</p>
+    <p><span class="cue">02 · Their question</span>Every team I work with asks me the same thing: “Is AI going to take my job?” I get it in stand-ups, in retros, in the pub after work.</p>
+    <p><span class="cue">03 · Credibility</span>I've been delivering [programmes] for [N] years, and in the last year my teams have shipped [X] with AI in the loop. So I've seen this up close.</p>
+    <p><span class="cue">04 · Flip</span>Everyone says AI makes work easier. It doesn't. Let me show you why.</p>
+    <p><span class="cue">05 · Numbers</span>Say a feature used to take five days. With AI it takes an hour. Great. But your boss doesn't let you go home at 10am. The expectation goes from one feature a sprint to ten. Ten times the output. Ten times the code nobody fully read. Ten times the things that can break.</p>
+    <p><span class="cue">06 · Story</span>[Day, place.] An AI-written change passed every test and took down [system]. The room went quiet. Nobody wanted to say “the AI did it.” Then one engineer said, “I shipped it. I'll fix it.” She had it rolled back in twenty minutes. That's a Pilot.</p>
+    <p><span class="cue">07 · Reframe</span>So forget the model names. Forget the tool of the week. What matters is real outcomes: real users, real systems, and a real person with their hands on the controls.</p>
+    <p><span class="cue">08 · Rhythm</span>AI gets faster and faster and faster. The bar goes higher and higher and higher. The tools won't slow down. You have to speed up.</p>
+    <p><span class="cue">09 · Not your fault</span>And if you feel behind, you haven't failed. The expectations moved overnight, for everybody. Feeling behind is the starting line.</p>
+    <p><span class="cue">10 · Stakes</span>In three years there'll be two kinds of delivery people: the ones who fly with AI, and the ones being flown by it. Every big shift we've had, cloud, agile, DevOps, needed someone with the nerve to go first. This time it's us.</p>
+    <p><span class="cue">11 · Conclude</span>So, to answer the question: is AI going to take your job? No. It's going to raise it. The only question is whether you've got the courage to climb. Build with it. Fix it when it's wrong. Adapt how you work.</p>
+    <p><span class="cue">12 · Slogan + sign-off</span>Build it. Fix it. Adapt. No Pilot learns alone, so send this to your team lead, send it to the engineer who's scared of AI. Good luck, Pilots.</p>
+  </div>
+</div></section>
+
+<section id="phrases"><div class="wrap">
+  <h2>🔁 Signature phrases (counted across all 16 transcripts)</h2>
+  <p class="sub">The words he repeats most are the core message. Pick your own few phrases and use them just as often.</p>
+  <div class="bars">
+    <div class="bar"><span>“the rich”</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="c">197</span></div>
+    <div class="bar"><span>“living standards”</span><span class="track"><span class="fill" style="width:40.6%"></span></span><span class="c">80</span></div>
+    <div class="bar"><span>“ordinary people”</span><span class="track"><span class="fill" style="width:29.4%"></span></span><span class="c">58</span></div>
+    <div class="bar"><span>“wealth tax”</span><span class="track"><span class="fill" style="width:16.2%"></span></span><span class="c">32</span></div>
+    <div class="bar"><span>“the problem is”</span><span class="track"><span class="fill" style="width:14.7%"></span></span><span class="c">29</span></div>
+    <div class="bar"><span>“ordinary families”</span><span class="track"><span class="fill" style="width:13.7%"></span></span><span class="c">27</span></div>
+    <div class="bar"><span>“super rich”</span><span class="track"><span class="fill" style="width:12.7%"></span></span><span class="c">25</span></div>
+    <div class="bar"><span>“what does that mean”</span><span class="track"><span class="fill" style="width:10.2%"></span></span><span class="c">20</span></div>
+    <div class="bar"><span>“tax the rich”</span><span class="track"><span class="fill" style="width:9.1%"></span></span><span class="c">18</span></div>
+    <div class="bar"><span>“your kids”</span><span class="track"><span class="fill" style="width:7.6%"></span></span><span class="c">15</span></div>
+  </div>
+  <p class="note">Your equivalents: “the bar” · “Pilots” · “courage” · “build / fix / adapt” · “real outcomes” · “hands on the controls”.</p>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <h2>📺 The 16 videos (ranked by views)</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:0 0 26px"><div data-yt="wPoXOwiEfrQ" data-title="Gary #1: What does Elon Musk want?"></div><div data-yt="a-ohZ74hdeI" data-title="Gary #2: How To Get Rich"></div><div data-yt="Oi265I48MdI" data-title="Gary #3: The Iran economic shock is coming. How to protect yourself"></div><div data-yt="IwEVYlkopTY" data-title="Gary #4: Why aren't we all getting rich from compound interest?"></div><div data-yt="T-1s9AykUyU" data-title="Gary #5: The week Trump nearly crashed the world economy"></div><div data-yt="XCnImxVWbvc" data-title="Gary #6: Why Labour and Trump will both fail"></div><div data-yt="-k6czLUdJPI" data-title="Gary #7: Why money obsession is keeping you poor"></div><div data-yt="kNUNR2NZvFM" data-title="Gary #8: The Future of House Prices"></div><div data-yt="BTlUyS-T-_4" data-title="Gary #9: The REAL reason behind the housing crisis"></div><div data-yt="pUKaB4P5Qns" data-title="Gary #10: Why Your Living Standards Are Falling - The Squeeze Out"></div><div data-yt="rAb_p5DCC3E" data-title="Gary #11: How to stop the economy from collapsing"></div><div data-yt="TSs18iYE20w" data-title="Gary #12: Have I been wrong on the economy the whole time?"></div><div data-yt="m6lObdE3s10" data-title="Gary #13: The games and strategy of rich people. What I learnt at Citibank"></div><div data-yt="0jwCLwi_N70" data-title="Gary #14: How to live in a collapsing economy"></div><div data-yt="DBvrwWoyYQM" data-title="Gary #15: Will AI destroy the economy?"></div><div data-yt="1K187kvyFBw" data-title="Gary #16: Teaching You To Trade"></div></div>
+  <p class="sub">View counts are YouTube's rounded figures, taken from the channel listing on 30 Nov 2026. Transcripts come from YouTube captions (human-made en-GB where available, otherwise auto-generated).</p>
+  <div class="tbl"><table style="min-width:720px">
+    <thead><tr><th>#</th><th>Title</th><th class="num">Views</th><th class="num">Length</th><th>Transcript</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><a href="https://www.youtube.com/watch?v=wPoXOwiEfrQ">What does Elon Musk want?</a></td><td class="num">2.5M</td><td class="num">21:29</td><td><a href="transcripts/01-wPoXOwiEfrQ.md">read</a></td></tr>
+      <tr><td>2</td><td><a href="https://www.youtube.com/watch?v=a-ohZ74hdeI">How To Get Rich</a></td><td class="num">2.2M</td><td class="num">15:17</td><td><a href="transcripts/02-a-ohZ74hdeI.md">read</a></td></tr>
+      <tr><td>3</td><td><a href="https://www.youtube.com/watch?v=Oi265I48MdI">The Iran economic shock is coming. How to protect yourself</a></td><td class="num">2.1M</td><td class="num">45:07</td><td><a href="transcripts/03-Oi265I48MdI.md">read</a></td></tr>
+      <tr><td>4</td><td><a href="https://www.youtube.com/watch?v=IwEVYlkopTY">Why aren't we all getting rich from compound interest?</a></td><td class="num">2.0M</td><td class="num">22:56</td><td><a href="transcripts/04-IwEVYlkopTY.md">read</a></td></tr>
+      <tr><td>5</td><td><a href="https://www.youtube.com/watch?v=T-1s9AykUyU">The week Trump nearly crashed the world economy</a></td><td class="num">1.5M</td><td class="num">53:33</td><td><a href="transcripts/05-T-1s9AykUyU.md">read</a></td></tr>
+      <tr><td>6</td><td><a href="https://www.youtube.com/watch?v=XCnImxVWbvc">Why Labour and Trump will both fail</a></td><td class="num">1.4M</td><td class="num">24:20</td><td><a href="transcripts/06-XCnImxVWbvc.md">read</a></td></tr>
+      <tr><td>7</td><td><a href="https://www.youtube.com/watch?v=-k6czLUdJPI">Why money obsession is keeping you poor</a></td><td class="num">1.3M</td><td class="num">16:05</td><td><a href="transcripts/07--k6czLUdJPI.md">read</a></td></tr>
+      <tr><td>8</td><td><a href="https://www.youtube.com/watch?v=kNUNR2NZvFM">The Future of House Prices</a></td><td class="num">1.2M</td><td class="num">25:29</td><td><a href="transcripts/08-kNUNR2NZvFM.md">read</a></td></tr>
+      <tr><td>9</td><td><a href="https://www.youtube.com/watch?v=BTlUyS-T-_4">The REAL reason behind the housing crisis</a></td><td class="num">1.0M</td><td class="num">28:07</td><td><a href="transcripts/09-BTlUyS-T-_4.md">read</a></td></tr>
+      <tr><td>10</td><td><a href="https://www.youtube.com/watch?v=pUKaB4P5Qns">Why Your Living Standards Are Falling – The Squeeze Out</a></td><td class="num">1.0M</td><td class="num">28:50</td><td><a href="transcripts/10-pUKaB4P5Qns.md">read</a></td></tr>
+      <tr><td>11</td><td><a href="https://www.youtube.com/watch?v=rAb_p5DCC3E">How to stop the economy from collapsing</a></td><td class="num">1.0M</td><td class="num">45:01</td><td><a href="transcripts/11-rAb_p5DCC3E.md">read</a></td></tr>
+      <tr><td>12</td><td><a href="https://www.youtube.com/watch?v=TSs18iYE20w">Have I been wrong on the economy the whole time?</a></td><td class="num">952K</td><td class="num">67:00</td><td><a href="transcripts/12-TSs18iYE20w.md">read</a></td></tr>
+      <tr><td>13</td><td><a href="https://www.youtube.com/watch?v=m6lObdE3s10">The games and strategy of rich people. What I learnt at Citibank</a></td><td class="num">910K</td><td class="num">15:50</td><td><a href="transcripts/13-m6lObdE3s10.md">read</a></td></tr>
+      <tr><td>14</td><td><a href="https://www.youtube.com/watch?v=0jwCLwi_N70">How to live in a collapsing economy</a></td><td class="num">888K</td><td class="num">53:45</td><td><a href="transcripts/14-0jwCLwi_N70.md">read</a></td></tr>
+      <tr><td>15</td><td><a href="https://www.youtube.com/watch?v=DBvrwWoyYQM">Will AI destroy the economy?</a></td><td class="num">745K</td><td class="num">55:04</td><td><a href="transcripts/15-DBvrwWoyYQM.md">read</a></td></tr>
+      <tr><td>16</td><td><a href="https://www.youtube.com/watch?v=1K187kvyFBw">Teaching You To Trade</a></td><td class="num">734K</td><td class="num">19:08</td><td><a href="transcripts/16-1K187kvyFBw.md">read</a></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  This page studies public videos to learn delivery technique. It isn't affiliated with or endorsed by Gary Stevenson or Gary's Economics. Quotes are short excerpts used for commentary.
+</div></footer>
+</body>
+</html>

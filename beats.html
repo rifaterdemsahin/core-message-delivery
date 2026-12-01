@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🧩 Beats — build your own delivery, beat by beat</title>
+<link rel="stylesheet" href="/site.css">
+<script src="/menu.js" defer></script>
+<script src="/embed.js" defer></script>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1d212a;--ink:#e9ecf1;--muted:#9aa3b2;--line:#2a2f3a;--accent:#f5b83d;--accent2:#5cc8a8;--red:#ef6f6c;--gary:#ef6f6c;--you:#5cc8a8}
+  @media (prefers-color-scheme: light){:root{--bg:#faf8f4;--panel:#fff;--panel2:#f3f0ea;--ink:#1b1d22;--muted:#5d6472;--line:#e3ded4;--accent:#b7790c;--accent2:#1f8a6c;--red:#c2413e;--gary:#c2413e;--you:#1f8a6c}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header{padding:44px 0 26px;border-bottom:1px solid var(--line)}
+  .eyebrow{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:12px 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--muted);max-width:840px;margin:0;font-size:17px}
+  .layout{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:30px 0}
+  .toc{position:sticky;top:76px;align-self:start;display:grid;gap:2px}
+  .toc a{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px}
+  .toc a:hover{background:var(--panel);color:var(--ink)}
+  .toc a .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .toc a.done .dot{background:var(--you)}
+  .toc .build{margin-top:10px;background:var(--accent);color:#111;font-weight:700}
+  .beat{scroll-margin-top:72px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:0 0 22px;overflow:hidden}
+  .bh{display:flex;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .bh .em{font-size:30px;line-height:1}
+  .bh h2{margin:0;font-size:20px}
+  .bh .n{font:700 12px ui-monospace,Menlo,monospace;color:var(--accent)}
+  .bh .phase{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:3px 9px}
+  .what{padding:14px 20px 0;margin:0;color:var(--ink)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .col{padding:16px 20px}
+  .col.g{border-right:1px solid var(--line)}
+  .col h3{margin:0 0 10px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .ex{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ex li{padding:9px 12px;border-left:3px solid var(--gary);background:var(--panel);border-radius:0 8px 8px 0;font-size:14.5px}
+  .ex li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .chip{font-size:12.5px;padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink)}
+  .mine{display:grid;gap:8px}
+  .case{display:grid;grid-template-columns:1fr auto;gap:6px;padding:9px 10px 9px 12px;border-left:3px solid var(--you);background:var(--panel);border-radius:0 8px 8px 0;font-size:14.5px}
+  .case small{display:block;color:var(--muted);font-size:12.5px}
+  .case button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:15px}
+  .empty{color:var(--muted);font-size:14px;font-style:italic}
+  textarea,input[type=text]{width:100%;font:inherit;font-size:15px;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  textarea{min-height:64px;resize:vertical}
+  textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .add{display:grid;gap:6px;margin-top:4px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{font:600 14px/1 inherit;font-family:inherit;padding:9px 14px;border-radius:8px;border:0;background:var(--accent);color:#111;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.sm{padding:6px 10px;font-size:13px}
+  .line{padding:14px 20px 18px;border-top:1px solid var(--line);background:var(--panel)}
+  .line label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .builder{scroll-margin-top:72px;border:2px solid var(--accent);border-radius:12px;background:var(--panel);padding:22px 24px;margin-top:8px}
+  .builder h2{margin:0 0 4px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:6px 0 16px}
+  .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .progress{height:8px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-bottom:16px}
+  .progress span{display:block;height:100%;background:var(--you);width:0;transition:width .3s}
+  .script p{margin:0 0 12px;font-size:17px}
+  .script .cue{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--you)}
+  .script .missing{color:var(--muted);font-style:italic}
+  .status{font-size:13.5px;color:var(--muted)} .status.ok{color:var(--you)} .status.err{color:var(--red)}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:13.5px}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}.toc{position:static;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.cols{grid-template-columns:1fr}.col.g{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<script src="/comments.js" defer></script>
+</head>
+<body>
+<nav id="site-menu"></nav>
+<header><div class="wrap">
+  <div class="eyebrow">🧩 Beats workshop</div>
+  <h1>Build your delivery beat by beat</h1>
+  <p class="lede">Each of the 12 beats has three parts. 📉 <b>Gary's cases</b> are real moments from his transcripts. 🏷️ <b>Similar concepts</b> are the names the technique goes by elsewhere, to help you spot it. ✈️ <b>Your cases</b> are where you collect your own examples: stories, numbers, quotes from your work. Then write <b>your line</b> for each beat, and 🛠️ <a href="#build" style="color:var(--accent)">Build mine</a> turns those lines into your script. Everything saves in this browser as you type, and 📨 sends it to me.</p>
+</div></header>
+
+<div class="wrap layout">
+  <aside class="toc" id="toc" aria-label="Beats"></aside>
+  <main>
+    <div id="beats"></div>
+    <section class="builder" id="build">
+      <h2>🛠️ Build mine</h2>
+      <p class="status" style="margin:0">Your script, put together from <b>your line</b> on each beat. Empty beats show a placeholder, and the ✨ button on each beat fills in a starter line.</p>
+      <div class="meta"><span>✅ Beats written: <b id="m-done">0</b>/12</span><span>📝 Words: <b id="m-words">0</b></span><span>⏱️ Speaking time: <b id="m-time">0:00</b> <small>(at 150 wpm)</small></span><span>📚 Your cases: <b id="m-cases">0</b></span></div>
+      <div class="progress"><span id="m-bar"></span></div>
+      <div class="script" id="script"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="send">📨 Send my beats to Claude</button>
+        <button class="btn ghost" id="copy">📋 Copy script</button>
+        <button class="btn ghost" id="fillall">✨ Fill empty beats with starters</button>
+        <span class="status" id="status">Saved in this browser.</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer><div class="wrap">Gary's cases are short quotes and paraphrases from his public videos, used for commentary. This page isn't affiliated with or endorsed by Gary Stevenson or Gary's Economics.</div></footer>
+
+<script>
+const BEATS = [
+ {id:"door", short:"Same door", e:"🚪", name:"Same door every time", phase:"Hook",
+  what:"Open the same way every time and state the question in the first ten seconds. No intro reel, no tease.",
+  gary:[["“Welcome back to Gary's Economics. Today we are going to explain compound interest.”","#4 Compound interest"],["“Today we are going to talk about Elon Musk.”","#1 Elon Musk"],["“Today we are finally going to explain how we can stop the economy from collapsing.”","#11 Stop the collapse"]],
+  similar:["Ritual opener","Promise of the episode","Tell them what you'll tell them","Cold open"],
+  starter:"Okay. Welcome back to Delivery Pilot. Today we're going to explain why AI hasn't made your job easier. It's made it bigger."},
+ {id:"ask", short:"Their question", e:"🙋", name:"The question you keep asking me", phase:"Hook",
+  what:"Frame the topic as the audience's own question, so it feels like their curiosity rather than your agenda.",
+  gary:[["Outside a pub at a friend's 50th, the nephew asks: “how do I get rich?”","#2 How to get rich"],["“Every single tour that I went, I got asked: what's AI going to do to the economy?”","#15 AI and wages"],["“If you're such a good trader, why don't you just teach us all to trade?”","#16 Teaching you to trade"]],
+  similar:["Audience-led framing","FAQ hook","Voice of the customer","Problem statement"],
+  starter:"Every team I work with asks me the same thing: “Is AI going to take my job?” I hear it in stand-ups, in retros, in the pub after work."},
+ {id:"cred", short:"Credibility", e:"🏅", name:"Earned credibility, said once", phase:"Hook",
+  what:"Give one hard, specific credential, then move on. Admit doubt too: it makes the credential believable.",
+  gary:[["“In 2011 I was Citibank's top trader in the world.”","#16 Teaching you to trade"],["“I wrote my first article in March 2020… I predicted a very aggressive increase in house prices, which we did.”","#8 House prices"],["“I grew up in poverty.”","#2 How to get rich"]],
+  similar:["Ethos","Track record","Skin in the game","Receipts"],
+  starter:"I've been delivering [programmes] for [N] years, and in the last year my teams shipped [X] with AI in the loop. So I've seen this up close."},
+ {id:"flip", short:"Flip the belief", e:"🔄", name:"Name the popular belief, then flip it", phase:"Explain",
+  what:"State what everyone believes first, so your reversal has something to push against.",
+  gary:[["“Einstein is said to have called compound interest the most powerful force in the universe. He probably didn't really say that.”","#4 Compound interest"],["Everyone expected rising rates to crash house prices. “That hasn't really happened.”","#8 House prices"],["The IMF and Fox Business say AI will raise wages. He sets that up, then takes it apart.","#15 AI and wages"]],
+  similar:["Myth-busting","Contrarian hook","Conventional wisdom vs. reality","Steelman then rebut"],
+  starter:"Everyone says AI makes work easier. It doesn't. It makes your job bigger. Let me show you why."},
+ {id:"maths", short:"Simple numbers", e:"🧮", name:"Kitchen-table numbers", phase:"Explain",
+  what:"Use small round numbers and a toy model drawn on a whiteboard. The audience should be able to redo the maths in their head.",
+  gary:[["“You start with £1,000 at 10%… £1,100… £1,210.”","#4 Compound interest"],["The biscuit factory: a worker making 100 biscuits, then 150 with new tech.","#15 AI and wages"],["“One single factory in East London was producing 300 million matches a day.”","#15 AI and wages"]],
+  similar:["Toy model","Analogy","Back-of-the-envelope maths","Whiteboard diagram"],
+  starter:"Say a feature used to take five days. With AI it takes an hour. But nobody lets you go home at 10am. The expectation goes from one feature a sprint to ten. Ten times the output, ten times the code nobody fully read."},
+ {id:"story", short:"Human story", e:"🍺", name:"A human story with a place in it", phase:"Explain",
+  what:"Tell one real scene with a time, a place and a person in it. The story carries the abstract point.",
+  gary:[["Cooking dinner with a Japanese friend who asks how to get rich.","#2 How to get rich"],["“The meeting period”: weeks of daily meetings with Citibank bosses threatening him.","#13 What I learnt at Citibank"],["Living in the old Bow matchstick factory in East London.","#15 AI and wages"]],
+  similar:["Anecdote","Scene-setting","Show, don't tell","Hero moment"],
+  starter:"[Day, place.] An AI-written change passed every test and took down [system]. Nobody wanted to say “the AI did it.” Then one engineer said, “I shipped it. I'll fix it.” That's a Pilot."},
+ {id:"reframe", short:"Reframe", e:"🔍", name:"The reframe: real things, not abstractions", phase:"Explain",
+  what:"Pull attention off the distraction and onto what actually matters.",
+  gary:[["“Forget about money. The economy is real resources, real people doing real work.”","#7 Money obsession"],["“The things portrayed as important on the news are very often not important for traders at all.”","#10 The squeeze out"],["“Assets are not money. What matters is real distribution.”","#7 Money obsession"]],
+  similar:["Reframing","“The real question is…”","Zoom out","First principles"],
+  starter:"So forget the model names. Forget the tool of the week. What matters is real outcomes: real users, real systems, and a real person with their hands on the controls."},
+ {id:"rhythm", short:"Rhythm", e:"🥁", name:"Rhythm through repetition", phase:"Feel",
+  what:"Repeat a phrase in threes or fours to build emotion. It's the one place where saying it more is better.",
+  gary:[["“The rich get richer and richer and richer and richer… you get poorer and poorer.”","#9 Housing crisis"],["“The same reason you're losing your housing… your healthcare… your education.”","#9 Housing crisis"],["“95% of you lose, 96% of you lose, 97% of you lose.”","#1 Elon Musk"]],
+  similar:["Anaphora","Rule of three","Tricolon","Crescendo"],
+  starter:"AI gets faster and faster and faster. The bar goes higher and higher and higher. The tools won't slow down. You have to speed up."},
+ {id:"release", short:"Not your fault", e:"🤝", name:"It's not your fault", phase:"Feel",
+  what:"Take the shame off the listener so they're free to act. Show you feel it too.",
+  gary:[["“That's not failing on you as an individual, that is the result of a rotten system.”","#2 How to get rich"],["“Don't judge yourself harshly and don't judge other people harshly.”","#2 How to get rich"],["“I know it's not easy to fight. God knows I find it difficult sometimes.”","#15 AI and wages"]],
+  similar:["Absolution","Empathy beat","Normalising","Shared struggle"],
+  starter:"And if you feel behind, you haven't failed. The expectations moved overnight, for everybody. Feeling behind is the starting line."},
+ {id:"stakes", short:"Stakes", e:"👨‍👩‍👧", name:"Stakes for your family", phase:"Feel",
+  what:"Make it personal and long-term, and back it with a historical parallel.",
+  gary:[["“Not just your kids and your grandkids, but your whole community will not own assets.”","#4 Compound interest"],["“If you think that can't happen in this country, go read Charles Dickens.”","#4 Compound interest"],["“Your grandad fought, and your great-grandad fought… So now it's our turn.”","#15 AI and wages"]],
+  similar:["Future pacing","Generational stakes","Historical parallel","Cost of doing nothing"],
+  starter:"In three years there'll be two kinds of delivery people: the ones who fly with AI, and the ones being flown by it. Every big shift, cloud, agile, DevOps, needed someone with the nerve to go first. This time it's us."},
+ {id:"conclude", short:"So to conclude", e:"🎯", name:"“So to conclude…” answer the opening question", phase:"Call",
+  what:"Close the loop: repeat the opening question and answer it in one sentence.",
+  gary:[["“So in answer to our opening question, why is housing expensive? It's because the rich are buying it all.”","#9 Housing crisis"],["“To conclude: compound interest feels like a route out of poverty. In reality, it is the exact way the rich outbid you.”","#4 Compound interest"],["“Is AI going to make wages higher or lower? It depends on what we do.”","#15 AI and wages"]],
+  similar:["Closing the loop","Bookend","Answer-first summary","Callback"],
+  starter:"So, to answer the question: is AI going to take your job? No. It's going to raise it. The only question is whether you've got the courage to climb."},
+ {id:"slogan", short:"Slogan + sign-off", e:"📣", name:"Slogan, collective action, sign-off", phase:"Call",
+  what:"End with the same short slogan every time, a call to act together, and a ritual sign-off that asks people to share.",
+  gary:[["“Tax wealth, not work.”","#15 AI and wages"],["“If you hate each other, they'll win. If you work together, you can win.”","#1 Elon Musk"],["“Send this to your friends, send it to your mum. Good luck.”","#4 Compound interest"]],
+  similar:["Call to action","Catchphrase","Ritual close","Rallying cry"],
+  starter:"Build it. Fix it. Adapt. No Pilot learns alone, so send this to your team lead, send it to the engineer who's scared of AI. Good luck, Pilots."},
+];
+
+const VID = {1: "wPoXOwiEfrQ", 2: "a-ohZ74hdeI", 3: "Oi265I48MdI", 4: "IwEVYlkopTY", 5: "T-1s9AykUyU", 6: "XCnImxVWbvc", 7: "-k6czLUdJPI", 8: "kNUNR2NZvFM", 9: "BTlUyS-T-_4", 10: "pUKaB4P5Qns", 11: "rAb_p5DCC3E", 12: "TSs18iYE20w", 13: "m6lObdE3s10", 14: "0jwCLwi_N70", 15: "DBvrwWoyYQM", 16: "1K187kvyFBw"};
+const KEY="cmd-beats-v1";
+const S = JSON.parse(localStorage.getItem(KEY)||"{}");
+const get = id => (S[id] = S[id] || {cases:[], line:""});
+const persist = () => { localStorage.setItem(KEY, JSON.stringify(S)); render(); };
+
+function el(tag, attrs={}, ...kids){ const e=document.createElement(tag); for(const[k,v] of Object.entries(attrs)){ if(k==="class") e.className=v; else if(k.startsWith("on")) e[k]=v; else e.setAttribute(k,v);} for(const k of kids){ if(k!=null) e.append(k);} return e; }
+
+const toc=document.getElementById("toc"), wrap=document.getElementById("beats");
+BEATS.forEach((b,i)=>{
+  toc.append(el("a",{href:"#"+b.id,id:"toc-"+b.id}, b.e+" ", String(i+1).padStart(2,"0")+" "+b.short, el("span",{class:"dot"})));
+  const d=get(b.id);
+  const gl=el("ul",{class:"ex"}); b.gary.forEach(([t,src])=>gl.append(el("li",{},t,el("small",{},"📺 "+src))));
+  const chips=el("div",{class:"chips"}); b.similar.forEach(s=>chips.append(el("span",{class:"chip"},"🏷️ "+s)));
+  const list=el("div",{class:"mine",id:"cases-"+b.id});
+  const ct=el("textarea",{maxlength:"2000",placeholder:"✍️ Your similar case: a moment, a number, a quote from your work…","aria-label":"Your case for "+b.name});
+  const cs=el("input",{type:"text",maxlength:"200",placeholder:"📍 Where it's from (optional): project, team, date","aria-label":"Source"});
+  const addBtn=el("button",{class:"btn sm",type:"button",onclick:()=>{ const t=ct.value.trim(); if(!t) return; get(b.id).cases.push({text:t,source:cs.value.trim()}); ct.value=""; cs.value=""; persist(); }},"➕ Add my case");
+  const line=el("textarea",{maxlength:"3000",placeholder:"🗣️ What you'll actually say for this beat…","aria-label":"Your line for "+b.name,id:"line-"+b.id});
+  line.value=d.line||""; line.oninput=()=>{ get(b.id).line=line.value; localStorage.setItem(KEY,JSON.stringify(S)); renderMeta(); };
+  const starter=el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ if(line.value.trim() && !confirmReplace(line)) return; line.value=b.starter; get(b.id).line=b.starter; persist(); }},"✨ Use starter line");
+  wrap.append(el("article",{class:"beat",id:b.id},
+    el("div",{class:"bh"}, el("span",{class:"em","aria-hidden":"true"},b.e), el("div",{}, el("div",{class:"n"},"BEAT "+String(i+1).padStart(2,"0")), el("h2",{},b.name)), el("span",{class:"phase"},b.phase)),
+    el("p",{class:"what"},"💡 "+b.what),
+    el("div",{class:"cols"},
+      el("div",{class:"col g"}, el("h3",{},"📉 Gary's cases"), (()=>{ const m=(b.gary[0][1].match(/#(\d+)/)||[])[1]; return m? el("div",{"data-yt":VID[m],"data-title":"Gary #"+m+": "+b.gary[0][1].replace(/^#\d+ /,""),style:"margin:0 0 10px"}) : null; })(), gl, el("h3",{style:"margin-top:14px"},"🏷️ Similar concepts"), chips),
+      el("div",{class:"col"}, el("h3",{},"✈️ Your cases"), list, el("div",{class:"add"}, ct, cs, el("div",{class:"row"},addBtn)))),
+    el("div",{class:"line"}, el("label",{for:"line-"+b.id},"🗣️ Your line for this beat (goes into Build mine)"), line, el("div",{class:"row",style:"margin-top:8px"},starter))
+  ));
+});
+toc.append(el("a",{href:"#build",class:"build"},"🛠️ Build mine"));
+function confirmReplace(line){ line.dataset.armed = line.dataset.armed ? "" : "1"; if(line.dataset.armed){ setStatus("✋ Click ✨ again to replace what you wrote.","err"); return false; } return true; }
+
+function renderCases(){
+  BEATS.forEach(b=>{
+    const list=document.getElementById("cases-"+b.id); list.replaceChildren();
+    const cs=get(b.id).cases;
+    if(!cs.length) list.append(el("div",{class:"empty"},"No cases yet. Add one below 👇"));
+    cs.forEach((c,j)=>list.append(el("div",{class:"case"}, el("div",{}, c.text, c.source? el("small",{},"📍 "+c.source):null),
+      el("button",{type:"button","aria-label":"Remove case",title:"Remove",onclick:()=>{ get(b.id).cases.splice(j,1); persist(); }},"✕"))));
+  });
+}
+function renderMeta(){
+  let done=0, words=0, cases=0; const sc=document.getElementById("script"); sc.replaceChildren();
+  BEATS.forEach((b,i)=>{
+    const d=get(b.id), t=(d.line||"").trim(); cases+=d.cases.length;
+    if(t){ done++; words+=t.split(/\s+/).length; }
+    document.getElementById("toc-"+b.id).classList.toggle("done", !!t);
+    sc.append(el("p",{}, el("span",{class:"cue"}, String(i+1).padStart(2,"0")+" · "+b.e+" "+b.name.replace(/“|”/g,"")), t? t : el("span",{class:"missing"},"[not written yet: "+b.what.split(".")[0].toLowerCase()+"]")));
+  });
+  const secs=Math.round(words/150*60);
+  document.getElementById("m-done").textContent=done;
+  document.getElementById("m-words").textContent=words;
+  document.getElementById("m-time").textContent=Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0");
+  document.getElementById("m-cases").textContent=cases;
+  document.getElementById("m-bar").style.width=(done/12*100)+"%";
+}
+function render(){ renderCases(); renderMeta(); }
+render();
+
+const status=document.getElementById("status");
+function setStatus(t,c){ status.textContent=t; status.className="status "+(c||""); }
+function scriptText(){ return BEATS.map((b,i)=>`[${i+1}. ${b.name.replace(/“|”/g,"")}]\n${(get(b.id).line||"").trim()||"(not written yet)"}`).join("\n\n"); }
+document.getElementById("copy").onclick=async()=>{ try{ await navigator.clipboard.writeText(scriptText()); setStatus("📋 Script copied.","ok"); }catch{ setStatus("⚠️ Clipboard blocked by the browser.","err"); } };
+document.getElementById("fillall").onclick=()=>{ BEATS.forEach(b=>{ const d=get(b.id); if(!(d.line||"").trim()){ d.line=b.starter; document.getElementById("line-"+b.id).value=b.starter; } }); persist(); setStatus("✨ Empty beats filled with starters. Now make them yours.","ok"); };
+document.getElementById("send").onclick=async()=>{
+  const beats=BEATS.map(b=>({id:b.id,name:b.name,line:(get(b.id).line||"").trim(),cases:get(b.id).cases})).filter(x=>x.line||x.cases.length);
+  if(!beats.length){ setStatus("✋ Nothing to send yet. Add a case or write a line first.","err"); return; }
+  setStatus("⏳ Sending…");
+  try{ const r=await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"beats",beats})});
+    if(!r.ok) throw new Error("HTTP "+r.status); setStatus("✅ Sent. Tell Claude “read my beats” in chat.","ok"); }
+  catch(e){ setStatus("⚠️ Couldn't send ("+e.message+"). Use 📋 Copy script and paste it into chat.","err"); }
+};
+</script>
+</body>
+</html>

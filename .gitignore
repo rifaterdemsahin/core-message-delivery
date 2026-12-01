@@ -1,0 +1,4 @@
+shorts/*/*.info.json
+shorts/*/*.vtt
+transcripts/raw/
+__pycache__/
